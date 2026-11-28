@@ -1349,7 +1349,7 @@ export default function DiscoverPage() {
 
           <div className="header-actions">
             <Link
-              href="/business/register"
+              href="/signup"
               className="header-business-link"
             >
               List your business
