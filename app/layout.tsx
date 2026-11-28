@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
+
 import { Geist, Geist_Mono } from "next/font/google";
+
 import "./globals.css";
+
+
+// ======================================================
+// FONT CONFIGURATION
+// ======================================================
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,10 +22,22 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+
+// ======================================================
+// OFFICIAL WEBSITE INFORMATION
+// ======================================================
+
 const siteUrl = "https://ifcbizgrowth.africa";
+
 const parentUrl = "https://ifcbridgelab.com";
 
-// Official IFC BIZGROWTH social media profiles
+const siteName = "IFC BIZGROWTH";
+
+
+// ======================================================
+// OFFICIAL SOCIAL MEDIA PROFILES
+// ======================================================
+
 const socialProfiles = [
   "https://www.facebook.com/ifcbizgrowth",
   "https://www.instagram.com/ifcbizgrowth",
@@ -27,32 +47,46 @@ const socialProfiles = [
   "https://www.linkedin.com/company/ifcbizgrowth/",
 ];
 
+
+// ======================================================
+// GLOBAL SEO METADATA
+// ======================================================
+
 export const metadata: Metadata = {
+
   metadataBase: new URL(siteUrl),
 
   title: {
-    default: "IFC BIZGROWTH | Discover Businesses Across Africa",
+    default: "IFC BIZGROWTH | Discover Businesses, Products & Services",
+
     template: "%s | IFC BIZGROWTH",
   },
 
   description:
-    "Discover businesses, products, and services across Africa with IFC BIZGROWTH. Explore business listings, find products and services, and connect directly with businesses across different industries and locations.",
+    "IFC BIZGROWTH is a digital business discovery and growth platform that helps people discover businesses, explore products and services, and connect with businesses across different industries and locations.",
 
-  applicationName: "IFC BIZGROWTH",
+  applicationName: siteName,
 
   keywords: [
     "IFC BIZGROWTH",
     "African business directory",
     "business directory Africa",
-    "businesses in Africa",
+    "African businesses",
+    "business discovery platform",
+    "discover businesses",
+    "find businesses",
+    "business listings",
     "African business listings",
-    "discover African businesses",
-    "find businesses in Africa",
     "Nigeria business directory",
-    "African small businesses",
+    "small business directory",
     "business products and services",
-    "verified businesses in Africa",
-    "African business discovery platform",
+    "business discovery",
+    "business profiles",
+    "online business visibility",
+    "digital business growth",
+    "African entrepreneurship",
+    "business advertising",
+    "business marketing",
   ],
 
   authors: [
@@ -63,151 +97,359 @@ export const metadata: Metadata = {
   ],
 
   creator: "IFC Bridge Lab",
+
   publisher: "IFC Bridge Lab",
 
+
+  // ====================================================
+  // SEARCH ENGINE CRAWLING INSTRUCTIONS
+  // ====================================================
+
   robots: {
+
     index: true,
+
     follow: true,
 
     googleBot: {
       index: true,
       follow: true,
+
       "max-image-preview": "large",
+
       "max-snippet": -1,
+
       "max-video-preview": -1,
     },
+
   },
+
+
+  // ====================================================
+  // OPEN GRAPH
+  // ====================================================
 
   openGraph: {
-    type: "website",
-    locale: "en_NG",
-    siteName: "IFC BIZGROWTH",
-    url: siteUrl,
 
-    title: "IFC BIZGROWTH | Discover Businesses Across Africa",
+    type: "website",
+
+    locale: "en_NG",
+
+    siteName,
+
+    url: `${siteUrl}/`,
+
+    title:
+      "IFC BIZGROWTH | Discover Businesses, Products & Services",
 
     description:
-      "Discover businesses, products, and services across Africa with IFC BIZGROWTH. Explore the African business directory and connect directly with businesses.",
+      "Discover businesses, explore products and services, and connect with businesses through IFC BIZGROWTH, a digital business discovery and growth platform.",
 
   },
 
+
+  // ====================================================
+  // TWITTER / X METADATA
+  // ====================================================
+
   twitter: {
+
     card: "summary_large_image",
 
     site: "@ifcbizgrowth",
 
-    title: "IFC BIZGROWTH | Discover Businesses Across Africa",
+    creator: "@ifcbizgrowth",
+
+    title:
+      "IFC BIZGROWTH | Discover Businesses, Products & Services",
 
     description:
-      "Discover businesses, products, and services across Africa with IFC BIZGROWTH.",
+      "Discover businesses, explore products and services, and connect with businesses through IFC BIZGROWTH.",
+
   },
 
+
+  // ====================================================
+  // WEBSITE ICONS
+  // ====================================================
+
   icons: {
+
     icon: "/favicon.ico",
+
   },
+
+
+  // ====================================================
+  // ADDITIONAL METADATA
+  // ====================================================
 
   category: "business",
 
   referrer: "strict-origin-when-cross-origin",
 
   formatDetection: {
+
     telephone: true,
+
     email: true,
+
     address: true,
+
   },
+
 };
 
 
-// Global structured data
+// ======================================================
+// GLOBAL STRUCTURED DATA — SCHEMA.ORG
+// ======================================================
+
 const structuredData = {
+
   "@context": "https://schema.org",
 
   "@graph": [
 
-    // Parent organization
+
+    // ==================================================
+    // 1. PARENT ORGANIZATION — IFC BRIDGE LAB
+    // ==================================================
+
     {
+
       "@type": "Organization",
 
       "@id": `${parentUrl}/#organization`,
 
-      name: "IFC Bridge Lab",
+      "name": "IFC Bridge Lab",
 
-      url: parentUrl,
+      "url": `${parentUrl}/`,
 
-      description:
-        "IFC Bridge Lab is the parent organization behind IFC BIZGROWTH and its digital business-growth initiatives.",
+      "description":
+        "IFC Bridge Lab is a digital technology organization building digital platforms and solutions.",
 
-      brand: {
-        "@type": "Brand",
+      "slogan": "Building Digital Bridges.",
+
+      "email": "contactus@ifcbridgelab.com",
+
+      "brand": {
 
         "@id": `${siteUrl}/#brand`,
 
-        name: "IFC BIZGROWTH",
-
-        alternateName: "IFC BIZGROWTH African Business Discovery Platform",
-
-        url: siteUrl,
-
-        description:
-          "IFC BIZGROWTH is an African business discovery platform that helps people discover businesses, products, and services across Africa.",
-
-        sameAs: socialProfiles,
       },
+
     },
 
-    // IFC BIZGROWTH website
+
+    // ==================================================
+    // 2. IFC BIZGROWTH ORGANIZATION
+    // ==================================================
+
     {
+
+      "@type": "Organization",
+
+      "@id": `${siteUrl}/#organization`,
+
+      "name": "IFC BIZGROWTH",
+
+      "url": `${siteUrl}/`,
+
+      "description":
+        "IFC BIZGROWTH is a digital business discovery and growth platform operated under IFC Bridge Lab. It enables businesses to establish digital profiles, showcase their products and services, improve online visibility, and connect with potential customers.",
+
+      "email": "contactus@ifcbizgrowth.africa",
+
+      "parentOrganization": {
+
+        "@id": `${parentUrl}/#organization`,
+
+      },
+
+      "brand": {
+
+        "@id": `${siteUrl}/#brand`,
+
+      },
+
+      "sameAs": socialProfiles,
+
+      "knowsAbout": [
+
+        "Business Discovery",
+
+        "Business Directories",
+
+        "Business Listings",
+
+        "Business Profiles",
+
+        "Product Discovery",
+
+        "Service Discovery",
+
+        "Business Verification",
+
+        "Digital Advertising",
+
+        "Digital Marketing",
+
+        "Business Growth",
+
+        "Online Business Visibility",
+
+        "African Businesses",
+
+        "Small Business Development",
+
+        "Digital Business Solutions",
+
+        "Entrepreneurship",
+
+      ],
+
+      "contactPoint": {
+
+        "@type": "ContactPoint",
+
+        "contactType": "customer support",
+
+        "email": "contactus@ifcbizgrowth.africa",
+
+        "availableLanguage": [
+
+          "English",
+
+        ],
+
+      },
+
+    },
+
+
+    // ==================================================
+    // 3. IFC BIZGROWTH BRAND IDENTITY
+    // ==================================================
+
+    {
+
+      "@type": "Brand",
+
+      "@id": `${siteUrl}/#brand`,
+
+      "name": "IFC BIZGROWTH",
+
+      "alternateName": [
+
+        "IFC BIZGROWTH Business Discovery Platform",
+
+        "IFC BIZGROWTH Business Directory",
+
+      ],
+
+      "url": `${siteUrl}/`,
+
+      "description":
+        "IFC BIZGROWTH is a digital platform focused on business discovery, business visibility, product and service discovery, and business growth.",
+
+      "sameAs": socialProfiles,
+
+    },
+
+
+    // ==================================================
+    // 4. OFFICIAL WEBSITE IDENTITY
+    // ==================================================
+
+    {
+
       "@type": "WebSite",
 
       "@id": `${siteUrl}/#website`,
 
-      name: "IFC BIZGROWTH",
+      "url": `${siteUrl}/`,
 
-      alternateName: [
-        "IFC BIZGROWTH African Business Directory",
-        "IFC BIZGROWTH Business Discovery Platform",
+      "name": "IFC BIZGROWTH",
+
+      "alternateName": [
+
+        "IFC BIZGROWTH Business Platform",
+
+        "IFC BIZGROWTH Business Directory",
+
       ],
 
-      url: siteUrl,
+      "description":
+        "Discover businesses, products and services through IFC BIZGROWTH, a digital business discovery and growth platform.",
 
-      description:
-        "An African business discovery platform where people can discover businesses, products, and services across different industries and geographical locations.",
+      "publisher": {
 
-      publisher: {
-        "@id": `${parentUrl}/#organization`,
+        "@id": `${siteUrl}/#organization`,
+
       },
 
-      about: {
-        "@id": `${siteUrl}/#brand`,
+      "about": {
+
+        "@id": `${siteUrl}/#organization`,
+
       },
 
-      inLanguage: "en",
+      "inLanguage": "en-NG",
+
     },
 
+
   ],
+
 };
 
 
+// ======================================================
+// JSON-LD SECURITY SERIALIZATION
+// ======================================================
+
+const serializedStructuredData = JSON.stringify(
+  structuredData
+).replace(/</g, "\\u003c");
+
+
+// ======================================================
+// ROOT LAYOUT
+// ======================================================
+
 export default function RootLayout({
+
   children,
-}: LayoutProps<"/">) {
+
+}: Readonly<{
+
+  children: ReactNode;
+
+}>) {
 
   return (
+
     <html
+
       lang="en-NG"
+
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+
     >
 
       <body className="min-h-full flex flex-col">
 
         <script
+
           type="application/ld+json"
+
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData).replace(
-              /</g,
-              "\\u003c"
-            ),
+
+            __html: serializedStructuredData,
+
           }}
+
         />
 
         {children}
@@ -215,5 +457,7 @@ export default function RootLayout({
       </body>
 
     </html>
+
   );
-  }
+
+}
