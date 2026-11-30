@@ -1,562 +1,926 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import "./privacy.css";
+
+const siteUrl = "https://ifcbizgrowth.africa";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | IFC BIZGROWTH",
+
   description:
-    "Learn how IFC BIZGROWTH collects, uses, protects, and manages your personal information.",
+    "Read the IFC BIZGROWTH Privacy Policy to understand how IFC Bridge Lab collects, uses, stores, protects and shares personal information across its website and mobile application.",
+
   alternates: {
-    canonical: "https://ifcbizgrowth.africa/privacy-policy",
+    canonical: `${siteUrl}/privacy`,
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+
+  openGraph: {
+    type: "website",
+    url: `${siteUrl}/privacy`,
+    siteName: "IFC BIZGROWTH",
+    title: "Privacy Policy | IFC BIZGROWTH",
+    description:
+      "Learn how IFC BIZGROWTH handles personal information, protects user data and respects privacy across its digital services.",
+  },
+
+  twitter: {
+    card: "summary",
+    title: "Privacy Policy | IFC BIZGROWTH",
+    description:
+      "Understand how IFC BIZGROWTH collects, uses and protects personal information.",
   },
 };
 
-const lastUpdated = "October 18, 2026";
+const sections = [
+  ["introduction", "Introduction"],
+  ["who-we-are", "Who We Are"],
+  ["information-we-collect", "Information We Collect"],
+  ["how-we-use-information", "How We Use Information"],
+  ["legal-bases", "Legal Bases for Processing"],
+  ["public-information", "Public Business Information"],
+  ["sharing-information", "How We Share Information"],
+  ["security", "Data Storage and Security"],
+  ["retention", "Data Retention"],
+  ["account-deletion", "Account and Personal Data Deletion"],
+  ["user-rights", "User Rights"],
+  ["cookies", "Cookies and Similar Technologies"],
+  ["international-processing", "International Data Processing"],
+  ["childrens-privacy", "Children's Privacy"],
+  ["third-party-services", "Third-Party Websites and Services"],
+  ["policy-changes", "Changes to This Privacy Policy"],
+  ["contact", "Contact Us"],
+];
 
-export default function PrivacyPolicyPage() {
+export default function PrivacyPage() {
   return (
     <main className="privacy-page">
       <div className="privacy-container">
-        <header className="privacy-header">
-          <Link href="/" className="privacy-brand">
-            IFC <span>BIZGROWTH</span>
-          </Link>
 
-          <p className="privacy-label">LEGAL INFORMATION</p>
+        {/* HEADER */}
+
+        <header className="privacy-header">
+          <div className="privacy-breadcrumb">
+            <a href="/">Home</a>
+            <span>/</span>
+            <span>Privacy Policy</span>
+          </div>
+
+          <div className="privacy-label">
+            <span className="privacy-label-dot" />
+            LEGAL & PRIVACY
+          </div>
 
           <h1>Privacy Policy</h1>
 
           <p className="privacy-intro">
-            Your privacy matters to us. This policy explains how IFC BIZGROWTH
-            collects, uses, stores, and protects information when you use our
-            website, mobile application, and services.
+            Your privacy matters to us. Learn how IFC BIZGROWTH
+            collects, uses, stores, protects and manages your
+            personal information when you use our website,
+            mobile application and related services.
           </p>
 
-          <p className="privacy-updated">
-            Last updated: {lastUpdated}
-          </p>
+          <div className="privacy-meta">
+            <div>
+              <span>Effective Date</span>
+              <strong>29 November 2026</strong>
+            </div>
+
+            <div>
+              <span>Last Updated</span>
+              <strong>29 November 2026</strong>
+            </div>
+          </div>
         </header>
 
-        <nav className="privacy-toc" aria-label="Privacy policy contents">
-          <h2>Contents</h2>
-
-          <ol>
-            <li><a href="#introduction">Introduction</a></li>
-            <li><a href="#information">Information We Collect</a></li>
-            <li><a href="#use">How We Use Information</a></li>
-            <li><a href="#public-information">Public Business Information</a></li>
-            <li><a href="#sharing">How We Share Information</a></li>
-            <li><a href="#payments">Payments</a></li>
-            <li><a href="#location">Business Location Information</a></li>
-            <li><a href="#verification">Business Verification</a></li>
-            <li><a href="#analytics">Analytics and Advertising</a></li>
-            <li><a href="#storage">Data Storage and Security</a></li>
-            <li><a href="#retention">Data Retention</a></li>
-            <li><a href="#deletion">Account Deletion</a></li>
-            <li><a href="#rights">Your Privacy Rights</a></li>
-            <li><a href="#children">Children's Privacy</a></li>
-            <li><a href="#third-parties">Third-Party Services</a></li>
-            <li><a href="#international">International Data Transfers</a></li>
-            <li><a href="#cookies">Cookies and Local Storage</a></li>
-            <li><a href="#changes">Changes to This Policy</a></li>
-            <li><a href="#contact">Contact Us</a></li>
-          </ol>
-        </nav>
-
-        <article className="privacy-content">
-          <section id="introduction">
-            <h2>1. Introduction</h2>
-
-            <p>
-              IFC BIZGROWTH is a business discovery and growth platform
-              operated by IFC Bridge Lab. It helps people discover businesses,
-              products, services, and business opportunities.
-            </p>
-
-            <p>
-              This policy applies to our website, mobile application, and
-              related services. By using our services, you acknowledge that
-              you have had the opportunity to read this policy.
-            </p>
-
-            <p>
-              Where applicable, personal information is processed in
-              accordance with relevant data protection laws.
-            </p>
-          </section>
-
-          <section id="information">
-            <h2>2. Information We Collect</h2>
-
-            <p>Depending on how you use our services, we may collect:</p>
-
-            <h3>A. Account information</h3>
-            <ul>
-              <li>Email address and account identifiers.</li>
-              <li>Authentication information and session tokens.</li>
-              <li>Information needed to authenticate your account.</li>
-            </ul>
-
-            <p>
-              Your password is used for authentication. We do not intentionally
-              display your password to other users.
-            </p>
-
-            <h3>B. Business information</h3>
-            <ul>
-              <li>Business name, description, and category.</li>
-              <li>Business email address, telephone number, and website.</li>
-              <li>Country and other business address information.</li>
-              <li>Products, services, prices, currencies, and images.</li>
-              <li>Business promotions and advertising campaign information.</li>
-            </ul>
-
-            <h3>C. Verification information</h3>
-            <p>
-              If you request business verification, we may process registration
-              numbers, registration countries, submitted documents, notes, and
-              the outcome of the verification review.
-            </p>
-
-            <h3>D. Location information</h3>
-            <p>
-              When you provide a business address, we may process that address
-              and associated geographic coordinates to support business
-              location features.
-            </p>
-
-            <h3>E. Transactions and service requests</h3>
-            <p>
-              We may process payment order identifiers, amounts, currencies,
-              payment status, selected services, advertising packages, and
-              related transaction records.
-            </p>
-
-            <h3>F. Usage and technical information</h3>
-            <p>
-              Depending on the features you use, we may process analytics
-              events, interactions with business profiles, products, services,
-              promotions, and technical information needed to operate and
-              secure the platform.
-            </p>
-
-            <h3>G. Communications and uploaded files</h3>
-            <p>
-              We may process information you send through support requests,
-              business forms, verification submissions, and other interactions
-              with our services.
-            </p>
-          </section>
-
-          <section id="use">
-            <h2>3. How We Use Information</h2>
-
-            <p>We may use information to:</p>
-
-            <ul>
-              <li>Create and manage user accounts.</li>
-              <li>Authenticate users and maintain account sessions.</li>
-              <li>Publish and manage business profiles.</li>
-              <li>Help customers discover businesses, products, and services.</li>
-              <li>Process business verification requests.</li>
-              <li>Manage advertising campaigns and marketing requests.</li>
-              <li>Coordinate payment processing and confirm payment status.</li>
-              <li>Provide analytics and measure platform usage.</li>
-              <li>Respond to support requests.</li>
-              <li>Detect abuse, protect accounts, and maintain security.</li>
-              <li>Meet legal obligations and enforce our policies.</li>
-              <li>Improve the reliability and functionality of our services.</li>
-            </ul>
-          </section>
-
-          <section id="public-information">
-            <h2>4. Public Business Information</h2>
-
-            <p>
-              Business owners may choose to make business profiles and related
-              information public. Depending on their settings and the features
-              enabled, this information may include business names,
-              descriptions, contact details, websites, locations, products,
-              services, images, and promotions.
-            </p>
-
-            <p>
-              Public business information may be accessible to visitors who do
-              not have an account. Public pages may also be discovered or
-              indexed by search engines.
-            </p>
-
-            <p>
-              Do not submit sensitive personal information for public display.
-              Business owners are responsible for ensuring that they have
-              permission to publish information and images they submit.
-            </p>
-          </section>
-
-          <section id="sharing">
-            <h2>5. How We Share Information</h2>
-
-            <p>Information may be shared in the following circumstances:</p>
-
-            <ul>
-              <li>
-                <strong>Service providers:</strong> With providers that support
-                hosting, authentication, databases, storage, and other
-                platform operations.
-              </li>
-              <li>
-                <strong>Payment providers:</strong> When necessary to process
-                payments or verify transaction status.
-              </li>
-              <li>
-                <strong>Public visitors:</strong> When business information is
-                intentionally published publicly.
-              </li>
-              <li>
-                <strong>Authorized personnel:</strong> When access is needed
-                to administer the platform, review verification requests, or
-                provide support.
-              </li>
-              <li>
-                <strong>Legal and safety purposes:</strong> When disclosure is
-                required by law or reasonably necessary to protect rights,
-                users, or the platform.
-              </li>
-              <li>
-                <strong>Business changes:</strong> In connection with a
-                merger, restructuring, or transfer of business assets, subject
-                to applicable legal requirements.
-              </li>
-            </ul>
-
-            <p>
-              We do not describe these circumstances as permission to share
-              information indiscriminately. Information should only be
-              disclosed where there is an appropriate operational or legal
-              reason.
-            </p>
-          </section>
-
-          <section id="payments">
-            <h2>6. Payments</h2>
-
-            <p>
-              Some advertising and marketing services may require payment.
-              Payment checkout may be provided by an external payment service.
-            </p>
-
-            <p>
-              Payment providers may collect and process information under
-              their own privacy policies and terms. IFC BIZGROWTH may receive
-              transaction references, amounts, currencies, and payment status
-              to manage orders and provide services.
-            </p>
-
-            <p>
-              The precise information handled by a payment provider depends on
-              the checkout method and the provider used for the transaction.
-            </p>
-          </section>
-
-          <section id="location">
-            <h2>7. Business Location Information</h2>
-
-            <p>
-              If you add a business location, we may process the address you
-              enter and use a geocoding service to convert that address into
-              geographic coordinates.
-            </p>
-
-            <p>
-              Coordinates and address details may be used to display a
-              business location and support location-related discovery
-              features.
-            </p>
-
-            <p>
-              Providing a business address is different from granting access to
-              your device's live GPS location. Refer to your device settings
-              and the permissions actually requested by the app to understand
-              any device-level location access.
-            </p>
-          </section>
-
-          <section id="verification">
-            <h2>8. Business Verification</h2>
-
-            <p>
-              Businesses may submit registration details and supporting
-              documents for verification. These materials may be stored and
-              reviewed by authorized personnel for verification and related
-              administrative purposes.
-            </p>
-
-            <p>
-              Submit only documents you are authorized to provide. Access to
-              verification materials should be restricted to personnel and
-              service providers who need them for legitimate purposes.
-            </p>
-          </section>
-
-          <section id="analytics">
-            <h2>9. Analytics and Advertising</h2>
-
-            <p>
-              IFC BIZGROWTH may record interactions with business profiles,
-              products, services, promotions, contact options, and advertising
-              features to provide analytics and measure performance.
-            </p>
-
-            <p>
-              Depending on the feature, these records may include event types,
-              timestamps, business identifiers, campaign information, and
-              visitor or session identifiers.
-            </p>
-
-            <p>
-              Business owners may receive analytics about activity associated
-              with their businesses. Access to analytics should be controlled
-              according to the user's permissions.
-            </p>
-
-            <p>
-              This section describes platform analytics. It does not mean that
-              the app necessarily uses third-party advertising trackers or
-              advertising SDKs.
-            </p>
-          </section>
-
-          <section id="storage">
-            <h2>10. Data Storage and Security</h2>
-
-            <p>
-              We use technical and organizational measures intended to protect
-              information from unauthorized access, loss, misuse, alteration,
-              or disclosure.
-            </p>
-
-            <p>
-              Information may be processed using database, authentication,
-              hosting, and file-storage services that support the platform.
-              Access controls and security measures depend on the service and
-              the type of information involved.
-            </p>
-
-            <p>
-              No method of electronic storage or internet transmission can be
-              guaranteed to be completely secure.
-            </p>
-          </section>
-
-          <section id="retention">
-            <h2>11. Data Retention</h2>
-
-            <p>
-              We retain information for as long as reasonably necessary to
-              provide the services, maintain accounts, fulfil transactions,
-              resolve disputes, protect the platform, and comply with
-              applicable legal obligations.
-            </p>
-
-            <p>
-              Retention periods may differ by information type. Some
-              transaction or security records may need to be retained after an
-              account is deleted where required or permitted by law.
-            </p>
-          </section>
-
-          <section id="deletion">
-            <h2>12. Account Deletion</h2>
-
-            <p>
-              You can initiate account deletion through the account deletion
-              feature in the app, where available, or through our web-based
-              deletion page.
-            </p>
-
-            <p>
-              <Link href="/delete-account" className="privacy-inline-link">
-                Visit the account deletion page
-              </Link>
-            </p>
-
-            <p>
-              The deletion process may require password verification and a
-              one-time verification code to help protect your account.
-            </p>
-
-            <p>
-              Deletion may remove your account and associated information,
-              including business records and related content that you own,
-              subject to the platform's data relationships and applicable
-              retention obligations.
-            </p>
-
-            <p>
-              A business owned by another person may remain on the platform
-              when you are only a member of that business. Certain records may
-              also be retained where legally required or otherwise permitted.
-            </p>
-
-            <p>
-              Account deletion is intended to be permanent. Review the
-              confirmation screen carefully before completing your request.
-            </p>
-          </section>
-
-          <section id="rights">
-            <h2>13. Your Privacy Rights</h2>
-
-            <p>
-              Depending on the laws that apply to you, you may have rights to
-              request access to, correction of, deletion of, or information
-              about the processing of your personal information.
-            </p>
-
-            <p>
-              You may also have the right to object to or restrict certain
-              processing, or to withdraw consent where processing relies on
-              consent.
-            </p>
-
-            <p>
-              To make a privacy-related request, contact us using the details
-              in the Contact Us section. We may need to verify your identity
-              before responding.
-            </p>
-          </section>
-
-          <section id="children">
-            <h2>14. Children's Privacy</h2>
-
-            <p>
-              Our services are intended for users who are legally permitted
-              to use the relevant features under applicable law and our
-              service terms.
-            </p>
-
-            <p>
-              We do not knowingly collect personal information from children
-              where doing so is prohibited by applicable law. If you believe
-              that a child has provided personal information inappropriately,
-              contact us so we can review the matter.
-            </p>
-
-            <p>
-              Any minimum-age restrictions and parental-consent requirements
-              applicable to a particular service must be followed.
-            </p>
-          </section>
-
-          <section id="third-parties">
-            <h2>15. Third-Party Services</h2>
-
-            <p>
-              Our services may depend on or link to third-party websites and
-              services, including authentication, hosting, storage,
-              geocoding, and payment services.
-            </p>
-
-            <p>
-              Third-party services operate under their own terms and privacy
-              policies. We encourage you to review those policies when using
-              their services.
-            </p>
-          </section>
-
-          <section id="international">
-            <h2>16. International Data Transfers</h2>
-
-            <p>
-              Depending on the providers used and their infrastructure,
-              information may be processed or stored in countries other than
-              the country where you live.
-            </p>
-
-            <p>
-              Where required, appropriate safeguards should be used for
-              international transfers of personal information.
-            </p>
-          </section>
-
-          <section id="cookies">
-            <h2>17. Cookies and Local Storage</h2>
-
-            <p>
-              Our website and services may use cookies, browser storage, or
-              device storage to maintain sessions, remember settings, and
-              support essential functionality.
-            </p>
-
-            <p>
-              The mobile application may use local device storage to maintain
-              authentication sessions. Clearing application data or signing
-              out may affect saved session information.
-            </p>
-          </section>
-
-          <section id="changes">
-            <h2>18. Changes to This Policy</h2>
-
-            <p>
-              We may update this policy when our services, data practices, or
-              legal obligations change. The updated policy will be published
-              on this page with a revised update date.
-            </p>
-
-            <p>
-              If a change requires additional notice under applicable law, we
-              will take appropriate steps to provide that notice.
-            </p>
-          </section>
-
-          <section id="contact">
-            <h2>19. Contact Us</h2>
-
-            <p>
-              If you have questions about this Privacy Policy or how your
-              information is handled, contact us:
-            </p>
-
-            <div className="privacy-contact-card">
-              <p><strong>IFC BIZGROWTH</strong></p>
-              <p>Operated by IFC Bridge Lab</p>
-              <p>
-                Email:{" "}
-                <a href="mailto:support@ifcbizgrowth.africa">
-                  support@ifcbizgrowth.africa
+        {/* CONTENT LAYOUT */}
+
+        <div className="privacy-layout">
+
+          {/* TABLE OF CONTENTS */}
+
+          <aside className="privacy-sidebar">
+            <div className="privacy-sidebar-inner">
+              <h2>On This Page</h2>
+
+              <nav aria-label="Privacy policy sections">
+                {sections.map(([id, title], index) => (
+                  <a key={id} href={`#${id}`}>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    {title}
+                  </a>
+                ))}
+              </nav>
+
+              <div className="privacy-sidebar-contact">
+                <strong>Have a privacy question?</strong>
+                <p>Our team is available to receive your enquiries.</p>
+
+                <a href="mailto:contactus@ifcbizgrowth.africa">
+                  Contact Us
                 </a>
-              </p>
-              <p>
-                General enquiries:{" "}
-                <a href="mailto:contactus@ifcbridgelab.com">
-                  contactus@ifcbridgelab.com
-                </a>
-              </p>
-              <p>
-                Website:{" "}
-                <a
-                  href="https://ifcbizgrowth.africa"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  ifcbizgrowth.africa
-                </a>
-              </p>
+              </div>
             </div>
-          </section>
-        </article>
+          </aside>
 
-        <footer className="privacy-footer">
-          <Link href="/">Home</Link>
-          <Link href="/contact">Contact</Link>
-          <Link href="/delete-account">Delete Account</Link>
+          {/* POLICY CONTENT */}
 
-          <p>
-            © {new Date().getFullYear()} IFC BIZGROWTH. All rights reserved.
-          </p>
-        </footer>
+          <article className="privacy-content">
+
+            <section id="introduction">
+              <h2>1. Introduction</h2>
+
+              <p>
+                Welcome to IFC BIZGROWTH.
+              </p>
+
+              <p>
+                IFC BIZGROWTH is a business discovery and
+                digital business-growth platform operated
+                under IFC Bridge Lab.
+              </p>
+
+              <p>
+                The platform helps users discover businesses,
+                products and services, connect with businesses,
+                manage business listings, and access advertising
+                and marketing-related services.
+              </p>
+
+              <p>
+                This Privacy Policy explains how IFC Bridge Lab
+                collects, uses, stores, processes, protects and
+                shares personal information when users access
+                IFC BIZGROWTH through its website, mobile
+                application and related services.
+              </p>
+
+              <p>
+                We are committed to handling personal
+                information responsibly and in accordance
+                with applicable data protection laws,
+                including the Nigeria Data Protection Act 2023
+                where applicable.
+              </p>
+
+              <p>
+                By using IFC BIZGROWTH, you acknowledge that
+                you have read this Privacy Policy.
+              </p>
+            </section>
+
+            <section id="who-we-are">
+              <h2>2. Who We Are</h2>
+
+              <div className="privacy-info-box">
+                <p><strong>Operating Organization:</strong> IFC Bridge Lab</p>
+                <p><strong>Platform:</strong> IFC BIZGROWTH</p>
+                <p>
+                  <strong>Website:</strong>{" "}
+                  <a href={siteUrl}>https://ifcbizgrowth.africa</a>
+                </p>
+                <p>
+                  <strong>Privacy Contact:</strong>{" "}
+                  <a href="mailto:contactus@ifcbizgrowth.africa">
+                    contactus@ifcbizgrowth.africa
+                  </a>
+                </p>
+              </div>
+
+              <p>
+                IFC BIZGROWTH operates under IFC Bridge Lab,
+                which is responsible for the operation and
+                administration of the platform.
+              </p>
+
+              <p>
+                For privacy-related questions, requests or
+                complaints, contact us using the email address
+                above.
+              </p>
+            </section>
+
+            <section id="information-we-collect">
+              <h2>3. Information We Collect</h2>
+
+              <p>
+                The information processed by IFC BIZGROWTH
+                depends on the features users access and the
+                information they submit.
+              </p>
+
+              <h3>3.1 Account and Profile Information</h3>
+
+              <p>This may include:</p>
+
+              <ul>
+                <li>Name and profile information.</li>
+                <li>Email address.</li>
+                <li>Account identification details.</li>
+                <li>Authentication-related information.</li>
+                <li>Account preferences and profile updates.</li>
+              </ul>
+
+              <h3>3.2 Business Information</h3>
+
+              <p>
+                When a business creates or manages a listing,
+                information may include:
+              </p>
+
+              <ul>
+                <li>Business name and description.</li>
+                <li>Business category and subcategory.</li>
+                <li>Business contact information.</li>
+                <li>Business address and operating locations.</li>
+                <li>Opening hours.</li>
+                <li>Products and services.</li>
+                <li>Business photographs and uploaded media.</li>
+                <li>Website and social media links.</li>
+                <li>Business promotions.</li>
+                <li>Information submitted for business verification.</li>
+              </ul>
+
+              <p>
+                Some business information may be publicly
+                visible to visitors.
+              </p>
+
+              <h3>3.3 Business Account and Membership Information</h3>
+
+              <p>
+                Where business accounts support multiple
+                members, we may process information relating to:
+              </p>
+
+              <ul>
+                <li>Business ownership.</li>
+                <li>Business membership.</li>
+                <li>Member account identifiers.</li>
+                <li>Assigned access and management permissions.</li>
+              </ul>
+
+              <h3>3.4 Reviews and User Submissions</h3>
+
+              <p>
+                Where users submit reviews or other content,
+                we may process:
+              </p>
+
+              <ul>
+                <li>Review content.</li>
+                <li>Associated business information.</li>
+                <li>Publication status.</li>
+                <li>Submission and moderation records.</li>
+              </ul>
+
+              <h3>3.5 Advertising and Usage Information</h3>
+
+              <p>
+                Our internal advertising and analytics systems
+                support the processing of:
+              </p>
+
+              <ul>
+                <li>Advertisement impressions.</li>
+                <li>Advertisement clicks and other interactions.</li>
+                <li>Campaign and advertisement identifiers.</li>
+                <li>Visitor identifiers and session identifiers.</li>
+                <li>Advertisement placement information.</li>
+                <li>Page URLs and referral information.</li>
+                <li>Advertising performance statistics.</li>
+              </ul>
+
+              <p>
+                These records help us measure advertising
+                performance, detect misuse and improve
+                the platform.
+              </p>
+
+              <h3>3.6 Payments and Financial Records</h3>
+
+              <p>
+                When users purchase paid services, we may
+                process records such as:
+              </p>
+
+              <ul>
+                <li>Payment order identifiers.</li>
+                <li>Transaction references.</li>
+                <li>Payment amounts and currencies.</li>
+                <li>Payment status.</li>
+                <li>Invoices and invoice items.</li>
+                <li>Refund records.</li>
+                <li>Related business and service information.</li>
+              </ul>
+
+              <p>
+                Payments may be processed through third-party
+                payment providers, including Paystack.
+                The exact payment information handled by
+                third-party payment providers and returned
+                to our platform depends on the relevant
+                integration.
+              </p>
+
+              <h3>3.7 Marketing Service Information</h3>
+
+              <p>
+                When users request marketing or promotional
+                services, we may process:
+              </p>
+
+              <ul>
+                <li>Service requests.</li>
+                <li>Selected marketing services.</li>
+                <li>Campaign-related information.</li>
+                <li>Uploaded files associated with requests.</li>
+                <li>Request status and administrative records.</li>
+              </ul>
+
+              <h3>3.8 Customer Support and Reports</h3>
+
+              <p>
+                When users contact support or submit reports,
+                we may process information contained in their
+                submissions, account identifiers and records
+                needed to investigate and respond.
+              </p>
+
+              <h3>3.9 Authentication and Security Information</h3>
+
+              <p>
+                Our backend includes authentication-related
+                records, including one-time password records
+                used for supported account processes.
+              </p>
+
+              <p>These may involve:</p>
+
+              <ul>
+                <li>Verification codes or related authentication records.</li>
+                <li>Account identifiers.</li>
+                <li>Authentication purpose.</li>
+                <li>Attempt and expiry information.</li>
+              </ul>
+
+              <p>
+                Users should never share their passwords or
+                verification codes with anyone claiming to
+                represent IFC BIZGROWTH.
+              </p>
+
+              <h3>3.10 Technical and Notification Information</h3>
+
+              <p>
+                Depending on the services used, we may process
+                technical information and notification-related
+                records necessary to operate accounts, deliver
+                service communications and maintain platform
+                security.
+              </p>
+
+              <p>
+                We do not currently use additional third-party
+                analytics or advertising-tracking SDKs beyond
+                the services identified in this Privacy Policy.
+                Any future integrations that change our data
+                practices will be reflected in an updated policy
+                where appropriate.
+              </p>
+            </section>
+
+            <section id="how-we-use-information">
+              <h2>4. How We Use Information</h2>
+
+              <p>We may use information for the following purposes:</p>
+
+              <ol>
+                <li>Creating and managing user accounts.</li>
+                <li>Providing business listing and discovery services.</li>
+                <li>Displaying business information, products and services.</li>
+                <li>Supporting business ownership and membership management.</li>
+                <li>Processing business verification submissions.</li>
+                <li>Publishing and managing reviews and other user submissions.</li>
+                <li>Providing advertising and marketing services.</li>
+                <li>Processing payments, invoices and eligible refunds.</li>
+                <li>Measuring advertisement performance.</li>
+                <li>Responding to support requests and reports.</li>
+                <li>Sending necessary account and service communications.</li>
+                <li>Preventing fraud, abuse and unauthorized access.</li>
+                <li>Maintaining, troubleshooting and improving our services.</li>
+                <li>Complying with applicable legal obligations.</li>
+              </ol>
+
+              <p>
+                We will not use personal information for purposes
+                incompatible with the purposes for which it was
+                collected without an appropriate lawful basis.
+              </p>
+            </section>
+
+            <section id="legal-bases">
+              <h2>5. Legal Bases for Processing</h2>
+
+              <p>
+                Where required by applicable law, we process
+                personal information under one or more lawful
+                bases, which may include:
+              </p>
+
+              <ul>
+                <li>
+                  <strong>Consent:</strong> Where a user has
+                  freely agreed to a specific processing activity.
+                </li>
+
+                <li>
+                  <strong>Contractual necessity:</strong> Where
+                  processing is necessary to provide a requested
+                  service or fulfil an agreement.
+                </li>
+
+                <li>
+                  <strong>Legal obligation:</strong> Where
+                  processing is necessary to comply with
+                  applicable law.
+                </li>
+
+                <li>
+                  <strong>Legitimate interests:</strong> Where
+                  processing is necessary for legitimate
+                  operational, security or service-related
+                  interests and those interests do not override
+                  the individual's rights.
+                </li>
+
+                <li>
+                  <strong>Other lawful bases:</strong> Where
+                  permitted by applicable data protection
+                  legislation.
+                </li>
+              </ul>
+
+              <p>
+                The applicable lawful basis depends on the
+                particular processing activity.
+              </p>
+            </section>
+
+            <section id="public-information">
+              <h2>6. Public Business Information</h2>
+
+              <p>
+                IFC BIZGROWTH is designed to make participating
+                businesses discoverable.
+              </p>
+
+              <p>
+                Information that a business chooses to publish
+                may be visible to website visitors and
+                application users.
+              </p>
+
+              <p>This may include:</p>
+
+              <ul>
+                <li>Business name.</li>
+                <li>Business description.</li>
+                <li>Public contact details.</li>
+                <li>Business locations.</li>
+                <li>Business operating hours.</li>
+                <li>Products and services.</li>
+                <li>Business images and media.</li>
+                <li>Public social media links.</li>
+                <li>Published promotions.</li>
+                <li>Published reviews.</li>
+              </ul>
+
+              <p>
+                Business owners are responsible for ensuring
+                that information they submit is accurate and
+                that they have the necessary rights and
+                permissions to publish it.
+              </p>
+
+              <p>
+                Users should not submit private or confidential
+                information as public listing content.
+              </p>
+            </section>
+
+            <section id="sharing-information">
+              <h2>7. How We Share Information</h2>
+
+              <p>
+                We do not treat personal information as
+                information that can be freely disclosed
+                to unrelated parties.
+              </p>
+
+              <h3>7.1 Public Platform Visitors</h3>
+
+              <p>
+                Information deliberately published as part
+                of a public business listing or public content
+                may be accessible to other users and visitors.
+              </p>
+
+              <h3>7.2 Service Providers</h3>
+
+              <p>
+                We may use third-party providers to support
+                platform operations, including:
+              </p>
+
+              <ul>
+                <li>
+                  <strong>Supabase:</strong> Database and
+                  backend infrastructure.
+                </li>
+
+                <li>
+                  <strong>Cloudflare:</strong> Website hosting
+                  and related infrastructure.
+                </li>
+
+                <li>
+                  <strong>Paystack:</strong> Payment processing.
+                </li>
+
+                <li>
+                  <strong>Resend:</strong> Supported email delivery.
+                </li>
+              </ul>
+
+              <p>
+                These providers may process information as
+                necessary to provide their services.
+                The exact information shared with each provider
+                depends on the relevant integration.
+              </p>
+
+              <h3>7.3 Legal and Regulatory Requirements</h3>
+
+              <p>
+                We may disclose information where required
+                by law, valid legal process or a competent
+                regulatory authority.
+              </p>
+
+              <h3>7.4 Security and Fraud Prevention</h3>
+
+              <p>
+                Information may be used or disclosed where
+                reasonably necessary to investigate suspected
+                fraud, abuse, security incidents or violations
+                of our policies.
+              </p>
+
+              <h3>7.5 Business Transfers</h3>
+
+              <p>
+                If IFC Bridge Lab's relevant platform operations
+                undergo a merger, restructuring, acquisition
+                or transfer, information may be transferred
+                as part of that process, subject to applicable
+                legal requirements.
+              </p>
+            </section>
+
+            <section id="security">
+              <h2>8. Data Storage and Security</h2>
+
+              <p>
+                IFC BIZGROWTH uses technical and organizational
+                measures intended to protect information against
+                unauthorized access, alteration, disclosure,
+                loss or destruction.
+              </p>
+
+              <p>
+                Our reviewed backend database tables implement
+                Row Level Security (RLS) policies.
+              </p>
+
+              <p>
+                However, no internet-based platform or
+                electronic storage system can be guaranteed
+                to be completely secure.
+              </p>
+
+              <p>
+                Users are responsible for protecting their
+                login credentials and reporting suspected
+                unauthorized access.
+              </p>
+            </section>
+
+            <section id="retention">
+              <h2>9. Data Retention</h2>
+
+              <p>
+                We retain information only for as long as
+                reasonably necessary for the purposes for
+                which it was collected, subject to applicable
+                legal, regulatory, security and operational
+                requirements.
+              </p>
+
+              <p>
+                Different categories of information may require
+                different retention periods.
+              </p>
+
+              <p>
+                Some records, including transaction, security,
+                fraud-prevention and legal compliance records,
+                may need to be retained for a lawful period
+                after an account is deleted.
+              </p>
+
+              <p>
+                Specific retention periods will be established
+                and communicated where required by applicable law.
+              </p>
+            </section>
+
+            <section id="account-deletion">
+              <h2>10. Account and Personal Data Deletion</h2>
+
+              <p>
+                Users may request the deletion of their
+                IFC BIZGROWTH accounts and associated
+                personal information.
+              </p>
+
+              <p>
+                Account deletion is available through the
+                application and through our external
+                web-based request mechanism.
+              </p>
+
+              <div className="privacy-deletion-box">
+                <div>
+                  <span>ACCOUNT DELETION</span>
+                  <strong>Request account deletion</strong>
+                  <p>
+                    Visit our dedicated account deletion
+                    page to submit a deletion request.
+                  </p>
+                </div>
+
+                <a
+                  href={`${siteUrl}/account/delete`}
+                  className="privacy-action"
+                >
+                  Delete Account
+                </a>
+              </div>
+
+              <p>
+                Users may also contact:
+              </p>
+
+              <p>
+                <a href="mailto:contactus@ifcbizgrowth.africa">
+                  contactus@ifcbizgrowth.africa
+                </a>
+              </p>
+
+              <p>
+                A deletion request may require reasonable
+                verification to protect accounts against
+                unauthorized deletion.
+              </p>
+
+              <p>
+                Where information must be retained for legal,
+                financial, security or fraud-prevention reasons,
+                we may retain only the information necessary
+                for that purpose for the applicable period.
+              </p>
+
+              <p>
+                Where information is no longer required and
+                no lawful retention exception applies, it
+                should be deleted or appropriately anonymized.
+              </p>
+            </section>
+
+            <section id="user-rights">
+              <h2>11. User Rights</h2>
+
+              <p>
+                Subject to applicable law, users may have
+                the right to:
+              </p>
+
+              <ul>
+                <li>Request access to their personal information.</li>
+                <li>Request correction of inaccurate information.</li>
+                <li>Request deletion of personal information.</li>
+                <li>Object to certain processing activities.</li>
+                <li>Request restriction of processing.</li>
+                <li>Withdraw consent where processing relies on consent.</li>
+                <li>Request information about how their personal information is processed.</li>
+                <li>Lodge a complaint with the relevant data protection authority.</li>
+              </ul>
+
+              <p>
+                Requests can be submitted to:
+              </p>
+
+              <p>
+                <a href="mailto:contactus@ifcbizgrowth.africa">
+                  contactus@ifcbizgrowth.africa
+                </a>
+              </p>
+
+              <p>
+                We will respond in accordance with applicable
+                legal requirements.
+              </p>
+            </section>
+
+            <section id="cookies">
+              <h2>12. Cookies and Similar Technologies</h2>
+
+              <p>
+                Our website may use cookies or similar
+                technologies where necessary for website
+                functionality, security, preferences, analytics
+                or other disclosed purposes.
+              </p>
+
+              <p>
+                We do not currently use additional third-party
+                analytics or advertising-tracking SDKs.
+              </p>
+
+              <p>
+                Further information about the use of cookies
+                will be provided in our Cookie Policy.
+              </p>
+
+              <p>
+                Users may be able to control certain cookies
+                through their browser settings.
+              </p>
+            </section>
+
+            <section id="international-processing">
+              <h2>13. International Data Processing</h2>
+
+              <p>
+                Some service providers may process or store
+                information in countries outside the country
+                where a user resides.
+              </p>
+
+              <p>
+                Where international transfers of personal
+                information occur, we will take steps required
+                by applicable data protection laws to ensure
+                appropriate safeguards are in place.
+              </p>
+            </section>
+
+            <section id="childrens-privacy">
+              <h2>14. Children's Privacy</h2>
+
+              <p>
+                IFC BIZGROWTH is a business discovery and
+                business-services platform and is not
+                specifically designed as a service for children.
+              </p>
+
+              <p>
+                Users must provide accurate information and
+                must have the legal capacity or appropriate
+                authorization required to use services involving
+                contractual or financial commitments.
+              </p>
+
+              <p>
+                Where applicable law requires parental or
+                guardian authorization, that requirement
+                must be respected.
+              </p>
+            </section>
+
+            <section id="third-party-services">
+              <h2>15. Third-Party Websites and Services</h2>
+
+              <p>
+                Our platform may contain links to external
+                websites, business websites, social media
+                platforms and third-party services.
+              </p>
+
+              <p>
+                We do not control the privacy practices of
+                those external services.
+              </p>
+
+              <p>
+                Users should review the privacy policies
+                of third-party websites before providing
+                them with personal information.
+              </p>
+            </section>
+
+            <section id="policy-changes">
+              <h2>16. Changes to This Privacy Policy</h2>
+
+              <p>
+                IFC Bridge Lab may update this Privacy Policy
+                when IFC BIZGROWTH's services, technology,
+                legal obligations or data practices change.
+              </p>
+
+              <p>
+                The latest version will be published on our
+                website with an updated revision date.
+              </p>
+
+              <p>
+                Where required by applicable law, we will
+                provide additional notice or obtain consent
+                before implementing material changes.
+              </p>
+            </section>
+
+            <section id="contact">
+              <h2>17. Contact Us</h2>
+
+              <p>
+                For questions, complaints, requests or concerns
+                relating to this Privacy Policy or personal
+                information processed through IFC BIZGROWTH,
+                contact:
+              </p>
+
+              <div className="privacy-contact-card">
+                <span>PRIVACY CONTACT</span>
+
+                <h3>IFC Bridge Lab</h3>
+
+                <p>
+                  <strong>Platform:</strong> IFC BIZGROWTH
+                </p>
+
+                <p>
+                  <strong>Website:</strong>{" "}
+                  <a href={siteUrl}>
+                    ifcbizgrowth.africa
+                  </a>
+                </p>
+
+                <p>
+                  <strong>Email:</strong>{" "}
+                  <a href="mailto:contactus@ifcbizgrowth.africa">
+                    contactus@ifcbizgrowth.africa
+                  </a>
+                </p>
+
+                <a
+                  href="mailto:contactus@ifcbizgrowth.africa"
+                  className="privacy-action"
+                >
+                  Contact Privacy Support
+                </a>
+              </div>
+            </section>
+
+            {/* POLICY FOOTER */}
+
+            <div className="privacy-end">
+              <div className="privacy-end-icon">✓</div>
+
+              <h2>Thank You for Trusting IFC BIZGROWTH</h2>
+
+              <p>
+                We are committed to handling personal
+                information responsibly as we build better
+                digital business connections across Africa.
+              </p>
+
+              <span>
+                IFC BIZGROWTH · Operated by IFC Bridge Lab
+              </span>
+            </div>
+
+          </article>
+        </div>
       </div>
     </main>
   );
-  }
+      }
