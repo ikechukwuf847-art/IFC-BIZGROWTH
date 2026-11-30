@@ -1,897 +1,1045 @@
-"use client";
-
-import Link from "next/link";
-import Image from "next/image";
+import type { Metadata } from "next";
 import "./terms.css";
 
-export default function TermsPage(): React.JSX.Element {
-  const lastUpdated = "25 September 2026";
+const siteUrl = "https://ifcbizgrowth.africa";
 
+export const metadata: Metadata = {
+  title: "Terms and Conditions | IFC BIZGROWTH",
+
+  description:
+    "Read the Terms and Conditions governing the use of IFC BIZGROWTH. Understand the rules, responsibilities, advertising terms, payments and conditions for using our business discovery platform.",
+
+  alternates: {
+    canonical: `${siteUrl}/terms`,
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+
+  openGraph: {
+    type: "website",
+    url: `${siteUrl}/terms`,
+    siteName: "IFC BIZGROWTH",
+    title: "Terms and Conditions | IFC BIZGROWTH",
+    description:
+      "Review the terms governing access to and use of IFC BIZGROWTH's website, mobile application and business services.",
+  },
+
+  twitter: {
+    card: "summary",
+    title: "Terms and Conditions | IFC BIZGROWTH",
+    description:
+      "Understand the terms and responsibilities associated with using IFC BIZGROWTH.",
+  },
+};
+
+const sections = [
+  ["introduction", "Introduction"],
+  ["definitions", "Definitions"],
+  ["eligibility", "Eligibility and Authority"],
+  ["accounts", "Account Registration and Security"],
+  ["platform-services", "Platform Services"],
+  ["business-listings", "Business Listings and Responsibilities"],
+  ["verification", "Business Verification"],
+  ["user-content", "User Content and Reviews"],
+  ["prohibited-activities", "Prohibited Activities"],
+  ["advertising", "Advertising Services"],
+  ["marketing", "Marketing Services"],
+  ["payments", "Payments, Fees and Refunds"],
+  ["third-party", "Third-Party Services and Links"],
+  ["intellectual-property", "Intellectual Property"],
+  ["moderation", "Moderation, Suspension and Termination"],
+  ["availability", "Platform Availability and Changes"],
+  ["disclaimers", "Disclaimers"],
+  ["liability", "Limitation of Liability"],
+  ["indemnity", "Indemnity"],
+  ["privacy", "Privacy and Data Protection"],
+  ["deletion", "Account Deletion"],
+  ["governing-law", "Governing Law and Dispute Resolution"],
+  ["changes", "Changes to These Terms"],
+  ["contact", "Contact Information"],
+];
+
+export default function TermsPage() {
   return (
     <main className="terms-page">
+      <div className="terms-container">
 
-      {/* HEADER */}
-      <header className="terms-header">
-        <div className="terms-header-inner">
+        {/* HEADER */}
 
-          <Link href="/" className="terms-logo">
-            <Image
-              src="/ifc-biz-growth.png"
-              alt="IFC BIZGROWTH"
-              width={170}
-              height={55}
-              priority
-            />
-          </Link>
-
-          <nav className="terms-nav">
-            <Link href="/">Home</Link>
-            <Link href="/businesses">Businesses</Link>
-            <Link href="/blog">Blog</Link>
-            <Link href="/about">About</Link>
-            <Link href="/contact">Contact</Link>
-          </nav>
-
-          <Link
-            href="/business/login"
-            className="terms-business-btn"
-          >
-            Business Login
-          </Link>
-
-        </div>
-      </header>
-
-      {/* HERO */}
-      <section className="terms-hero">
-        <div className="terms-container">
-
-          <span className="terms-eyebrow">
-            LEGAL
-          </span>
-
-          <h1>
-            Terms &amp; Conditions
-          </h1>
-
-          <p>
-            These Terms &amp; Conditions govern your access to and use
-            of IFC BIZGROWTH and the services made available through
-            the platform.
-          </p>
-
-          <div className="terms-updated">
-            <span>Last Updated</span>
-            <strong>{lastUpdated}</strong>
+        <header className="terms-header">
+          <div className="terms-breadcrumb">
+            <a href="/">Home</a>
+            <span>/</span>
+            <span>Terms and Conditions</span>
           </div>
 
-        </div>
-      </section>
+          <div className="terms-label">
+            <span className="terms-label-dot" />
+            LEGAL & AGREEMENTS
+          </div>
 
-      {/* CONTENT */}
-      <section className="terms-content-section">
-        <div className="terms-layout">
+          <h1>Terms and Conditions</h1>
 
-          {/* SIDEBAR */}
-          <aside className="terms-sidebar">
+          <p className="terms-intro">
+            These Terms and Conditions explain the rules,
+            responsibilities and conditions governing your
+            access to and use of IFC BIZGROWTH through our
+            website, mobile application and related services.
+          </p>
 
-            <div className="terms-sidebar-card">
-
-              <span>ON THIS PAGE</span>
-
-              <a href="#introduction">1. Introduction</a>
-              <a href="#definitions">2. Definitions</a>
-              <a href="#acceptance">3. Acceptance of Terms</a>
-              <a href="#eligibility">4. Eligibility</a>
-              <a href="#accounts">5. Accounts</a>
-              <a href="#business-listings">6. Business Listings</a>
-              <a href="#promotion">7. Advertising &amp; Promotion</a>
-              <a href="#marketing">8. Marketing Services</a>
-              <a href="#payments">9. Payments &amp; Billing</a>
-              <a href="#prohibited">10. Prohibited Activities</a>
-              <a href="#content">11. Content &amp; Intellectual Property</a>
-              <a href="#verification">12. Verification</a>
-              <a href="#third-party">13. Third-Party Services</a>
-              <a href="#availability">14. Platform Availability</a>
-              <a href="#disclaimer">15. Disclaimers</a>
-              <a href="#liability">16. Liability</a>
-              <a href="#indemnification">17. Indemnification</a>
-              <a href="#termination">18. Suspension &amp; Termination</a>
-              <a href="#privacy">19. Privacy</a>
-              <a href="#changes">20. Changes to Terms</a>
-              <a href="#law">21. Governing Law</a>
-              <a href="#contact">22. Contact</a>
-
+          <div className="terms-meta">
+            <div>
+              <span>Effective Date</span>
+              <strong>30 November 2026</strong>
             </div>
 
+            <div>
+              <span>Last Updated</span>
+              <strong>30 November 2026</strong>
+            </div>
+          </div>
+        </header>
+
+        {/* CONTENT LAYOUT */}
+
+        <div className="terms-layout">
+
+          {/* TABLE OF CONTENTS */}
+
+          <aside className="terms-sidebar">
+            <div className="terms-sidebar-inner">
+
+              <h2>On This Page</h2>
+
+              <nav aria-label="Terms and conditions sections">
+                {sections.map(([id, title], index) => (
+                  <a key={id} href={`#${id}`}>
+                    <span>
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    {title}
+                  </a>
+                ))}
+              </nav>
+
+              <div className="terms-sidebar-contact">
+                <strong>Need clarification?</strong>
+
+                <p>
+                  Contact IFC Bridge Lab for questions
+                  about these Terms.
+                </p>
+
+                <a href="mailto:contactus@ifcbizgrowth.africa">
+                  Contact Us
+                </a>
+              </div>
+
+            </div>
           </aside>
 
-          {/* MAIN DOCUMENT */}
-          <article className="terms-document">
+          {/* TERMS CONTENT */}
 
-            {/* 1 */}
-            <section id="introduction" className="terms-section">
-              <span className="terms-number">01</span>
+          <article className="terms-content">
 
-              <h2>Introduction</h2>
+            <section id="introduction">
+              <h2>1. Introduction</h2>
+
+              <p>Welcome to IFC BIZGROWTH.</p>
 
               <p>
-                Welcome to IFC BIZGROWTH. IFC BIZGROWTH is an African
-                business-growth platform operated by IFC Bridge Lab.
-                The platform is designed to help businesses build
-                visibility, promote their products and services, reach
-                potential customers and access business-growth services.
+                These Terms and Conditions govern your access
+                to and use of the IFC BIZGROWTH website,
+                mobile application and related services.
               </p>
 
               <p>
-                These Terms &amp; Conditions (&quot;Terms&quot;) govern
-                your access to and use of the IFC BIZGROWTH website,
-                applications, business services, advertising services,
-                marketing services and other services that we may make
-                available from time to time.
+                IFC BIZGROWTH is operated under IFC Bridge Lab
+                and provides a platform for discovering
+                businesses, publishing business listings,
+                exploring products and services, connecting
+                with businesses, and accessing advertising
+                and marketing services.
               </p>
 
               <p>
-                By accessing, registering for, or using IFC BIZGROWTH,
-                you agree to comply with these Terms and any applicable
-                policies referenced in them.
+                By accessing or using IFC BIZGROWTH, you agree
+                to these Terms and Conditions. If you do not
+                agree, you must stop using the platform.
               </p>
             </section>
 
-            {/* 2 */}
-            <section id="definitions" className="terms-section">
-              <span className="terms-number">02</span>
+            <section id="definitions">
+              <h2>2. Definitions</h2>
 
-              <h2>Definitions</h2>
-
-              <p>
-                In these Terms:
-              </p>
+              <p>For these Terms:</p>
 
               <ul>
                 <li>
-                  <strong>&quot;IFC BIZGROWTH&quot;</strong> means the
-                  IFC BIZGROWTH platform, website, applications and
-                  services operated by IFC Bridge Lab.
+                  <strong>IFC BIZGROWTH:</strong> The business
+                  discovery and growth platform operated under
+                  IFC Bridge Lab.
                 </li>
 
                 <li>
-                  <strong>&quot;Business&quot;</strong> means a company,
-                  organisation, entrepreneur, merchant or other business
-                  entity using or seeking to use IFC BIZGROWTH.
+                  <strong>IFC Bridge Lab:</strong> The operating
+                  organization responsible for IFC BIZGROWTH.
                 </li>
 
                 <li>
-                  <strong>&quot;User&quot;</strong> means any person
-                  accessing or using the platform.
+                  <strong>User:</strong> Anyone accessing or
+                  using the platform.
                 </li>
 
                 <li>
-                  <strong>&quot;Customer&quot;</strong> means a person
-                  using the platform to discover or interact with a
+                  <strong>Business Owner:</strong> A user who
+                  creates, owns or manages a business listing.
+                </li>
+
+                <li>
+                  <strong>Business Listing:</strong> Information
+                  about a business published on IFC BIZGROWTH.
+                </li>
+
+                <li>
+                  <strong>Services:</strong> The features and
+                  services provided through the platform.
+                </li>
+
+                <li>
+                  <strong>Content:</strong> Text, images,
+                  videos, reviews, business information and
+                  other materials submitted or published
+                  by users.
+                </li>
+
+                <li>
+                  <strong>Advertising Services:</strong> Paid
+                  or promotional advertising features made
+                  available through the platform.
+                </li>
+              </ul>
+            </section>
+
+            <section id="eligibility">
+              <h2>3. Eligibility and Authority</h2>
+
+              <p>
+                By using IFC BIZGROWTH, you confirm that:
+              </p>
+
+              <ol>
+                <li>You provide accurate information during registration.</li>
+                <li>
+                  You have the legal capacity to use the services
+                  or the required consent and authorization from
+                  a parent, guardian or legally authorized
+                  representative.
+                </li>
+                <li>
+                  You are authorized to act on behalf of any
+                  business you register or manage.
+                </li>
+                <li>You will comply with applicable laws and these Terms.</li>
+                <li>
+                  You will not use the platform for unlawful,
+                  fraudulent or misleading activities.
+                </li>
+              </ol>
+
+              <p>
+                Certain paid services and contractual commitments
+                may require additional legal capacity
+                or authorization.
+              </p>
+            </section>
+
+            <section id="accounts">
+              <h2>4. Account Registration and Security</h2>
+
+              <p>
+                Some platform features require an account.
+              </p>
+
+              <p>You agree to:</p>
+
+              <ul>
+                <li>Provide accurate and current registration information.</li>
+                <li>Keep your login credentials confidential.</li>
+                <li>Protect your account against unauthorized access.</li>
+                <li>Notify us if you suspect unauthorized access.</li>
+                <li>
+                  Avoid creating accounts through impersonation
+                  or fraudulent information.
+                </li>
+                <li>Use your account only for lawful purposes.</li>
+              </ul>
+
+              <p>
+                You are responsible for activities conducted
+                through your account, subject to applicable
+                law and any security failures attributable
+                to the platform.
+              </p>
+
+              <p>
+                We reserve the right to restrict accounts
+                involved in suspected fraud, abuse or
+                violations of these Terms.
+              </p>
+            </section>
+
+            <section id="platform-services">
+              <h2>5. Platform Services</h2>
+
+              <p>
+                IFC BIZGROWTH may provide features including:
+              </p>
+
+              <ul>
+                <li>Business discovery and directories.</li>
+                <li>Business registration and listing management.</li>
+                <li>Product and service listings.</li>
+                <li>Business locations and operating hours.</li>
+                <li>Business photographs and media.</li>
+                <li>Business reviews and promotions.</li>
+                <li>Business verification features.</li>
+                <li>Advertising and promotional services.</li>
+                <li>Marketing service requests.</li>
+                <li>Payment and invoice management.</li>
+                <li>Customer support.</li>
+              </ul>
+
+              <p>
+                Features may change as the platform develops.
+              </p>
+
+              <p>
+                We do not guarantee that every feature will
+                always be available in every country or
+                to every user.
+              </p>
+            </section>
+
+            <section id="business-listings">
+              <h2>6. Business Listings and Responsibilities</h2>
+
+              <p>
+                Business Owners are responsible for the accuracy
+                and legality of information submitted to
+                the platform.
+              </p>
+
+              <p>You must ensure that:</p>
+
+              <ol>
+                <li>Your business name and description are accurate.</li>
+                <li>Your contact information is current.</li>
+                <li>
+                  Your business location and operating hours
+                  are not deliberately misleading.
+                </li>
+                <li>
+                  You have permission to publish uploaded
+                  photographs, logos and other materials.
+                </li>
+                <li>
+                  Your products and services comply with
+                  applicable laws.
+                </li>
+                <li>
+                  Your listing does not impersonate another
                   business.
                 </li>
-
                 <li>
-                  <strong>&quot;Services&quot;</strong> means the
-                  business-growth, advertising, promotion, marketing,
-                  directory and other services provided through
-                  IFC BIZGROWTH.
+                  You update information when important
+                  business details change.
                 </li>
+              </ol>
 
+              <p>
+                IFC BIZGROWTH may review, reject, restrict,
+                modify or remove listings that violate these
+                Terms or applicable policies.
+              </p>
+            </section>
+
+            <section id="verification">
+              <h2>7. Business Verification</h2>
+
+              <p>
+                IFC BIZGROWTH may provide business
+                verification features.
+              </p>
+
+              <p>
+                Verification may involve reviewing information
+                or documents submitted by a business.
+              </p>
+
+              <p>However:</p>
+
+              <ul>
+                <li>Verification does not guarantee the quality of a business.</li>
                 <li>
-                  <strong>&quot;Platform&quot;</strong> means the
-                  websites, applications and digital systems through
-                  which IFC BIZGROWTH services are provided.
+                  Verification does not guarantee that a business
+                  will fulfil its promises.
+                </li>
+                <li>
+                  Verification does not constitute a government
+                  licence or regulatory approval.
+                </li>
+                <li>
+                  Verification does not guarantee that all
+                  information submitted by a business is
+                  permanently accurate.
+                </li>
+                <li>
+                  Verification does not make IFC BIZGROWTH
+                  responsible for a business's products,
+                  services or conduct.
                 </li>
               </ul>
-            </section>
-
-            {/* 3 */}
-            <section id="acceptance" className="terms-section">
-              <span className="terms-number">03</span>
-
-              <h2>Acceptance of Terms</h2>
 
               <p>
-                By using IFC BIZGROWTH, you confirm that you have read,
-                understood and agreed to these Terms.
+                Users should independently assess businesses
+                before entering into transactions.
               </p>
 
               <p>
-                If you do not agree with these Terms, you should not
-                use the platform or any IFC BIZGROWTH service.
-              </p>
-
-              <p>
-                Certain services may have additional terms, conditions,
-                pricing rules or requirements. Where additional terms
-                apply, they will form part of your agreement with
-                IFC BIZGROWTH for that service.
+                IFC BIZGROWTH may withdraw or reconsider a
+                verification status if relevant information
+                changes or concerns arise.
               </p>
             </section>
 
-            {/* 4 */}
-            <section id="eligibility" className="terms-section">
-              <span className="terms-number">04</span>
-
-              <h2>Eligibility</h2>
+            <section id="user-content">
+              <h2>8. User Content and Reviews</h2>
 
               <p>
-                You may use IFC BIZGROWTH only where you are legally
-                permitted to enter into an agreement of this nature
-                under the laws applicable to you.
+                Users may submit content, including reviews,
+                descriptions, photographs and other materials.
               </p>
 
               <p>
-                If you register or act on behalf of a business, you
-                represent that you have the authority to act for that
-                business and to accept these Terms on its behalf.
+                You retain ownership of content that you
+                lawfully own.
               </p>
 
               <p>
-                You are responsible for ensuring that your use of the
-                platform complies with all laws, regulations and
-                professional requirements applicable to you.
-              </p>
-            </section>
-
-            {/* 5 */}
-            <section id="accounts" className="terms-section">
-              <span className="terms-number">05</span>
-
-              <h2>Accounts &amp; Registration</h2>
-
-              <p>
-                Certain IFC BIZGROWTH services require an account.
-                When creating an account, you must provide information
-                that is accurate, complete and current.
+                By submitting content to IFC BIZGROWTH, you
+                grant IFC Bridge Lab a non-exclusive, worldwide,
+                royalty-free licence to host, store, reproduce,
+                display, distribute and use that content as
+                reasonably necessary to operate, promote and
+                improve the platform.
               </p>
 
               <p>
-                You are responsible for maintaining the confidentiality
-                of your account credentials and for activity carried
-                out through your account.
+                This licence continues for as long as necessary
+                to provide the services, subject to applicable
+                law and deletion obligations.
               </p>
 
-              <p>
-                You must notify IFC BIZGROWTH if you reasonably believe
-                that your account has been accessed without your
-                permission or that your account credentials have been
-                compromised.
-              </p>
+              <p>You must not submit content that:</p>
+
+              <ul>
+                <li>Is false, fraudulent or deliberately misleading.</li>
+                <li>Violates another person's intellectual property rights.</li>
+                <li>Contains threats, harassment or unlawful discrimination.</li>
+                <li>Is defamatory or unlawfully harmful.</li>
+                <li>Contains malware or malicious code.</li>
+                <li>Promotes illegal products or services.</li>
+                <li>
+                  Exposes another person's private information
+                  without authorization.
+                </li>
+              </ul>
 
               <p>
-                You must not create an account using another person's
-                identity, impersonate another person or business, or
-                provide information intended to mislead IFC BIZGROWTH
-                or other users.
+                We may remove or restrict content that
+                violates these Terms.
               </p>
             </section>
 
-            {/* 6 */}
-            <section id="business-listings" className="terms-section">
-              <span className="terms-number">06</span>
+            <section id="prohibited-activities">
+              <h2>9. Prohibited Activities</h2>
 
-              <h2>Business Listings</h2>
+              <p>You must not:</p>
 
-              <p>
-                Businesses may provide information about their business,
-                products, services, locations, operating hours, contact
-                information and other permitted information for display
-                on IFC BIZGROWTH.
-              </p>
-
-              <p>
-                Businesses are responsible for ensuring that information
-                submitted to the platform is accurate, current and not
-                misleading.
-              </p>
-
-              <p>
-                A business must not submit information that infringes
-                another person's rights, contains unlawful material,
-                impersonates another business or is intended to deceive
-                customers.
-              </p>
-
-              <p>
-                IFC BIZGROWTH may review, restrict, edit where
-                appropriate, reject or remove information that violates
-                these Terms, applicable law or our platform requirements.
-              </p>
-            </section>
-
-            {/* 7 */}
-            <section id="promotion" className="terms-section">
-              <span className="terms-number">07</span>
-
-              <h2>Advertising &amp; Promotion</h2>
+              <ol>
+                <li>Use IFC BIZGROWTH for illegal activities.</li>
+                <li>Create fake businesses or fraudulent listings.</li>
+                <li>Impersonate another person or organization.</li>
+                <li>Manipulate reviews, ratings or advertising statistics.</li>
+                <li>Attempt to access another user's account without permission.</li>
+                <li>Interfere with platform security or infrastructure.</li>
+                <li>Upload malicious software or harmful code.</li>
+                <li>
+                  Scrape, copy or collect platform information
+                  through unauthorized automated methods.
+                </li>
+                <li>Publish misleading advertisements.</li>
+                <li>Abuse platform payment, refund or promotional systems.</li>
+                <li>
+                  Use the platform to distribute spam or
+                  deceptive communications.
+                </li>
+                <li>
+                  Attempt to bypass access restrictions or
+                  security controls.
+                </li>
+              </ol>
 
               <p>
-                IFC BIZGROWTH may provide businesses with advertising,
-                promotional placement, customer-acquisition and other
-                visibility services.
-              </p>
-
-              <p>
-                Businesses are responsible for ensuring that advertising
-                information, promotional claims, prices, offers and
-                other materials submitted for publication are accurate
-                and comply with applicable laws and regulations.
-              </p>
-
-              <p>
-                IFC BIZGROWTH may refuse, suspend or remove advertising
-                material that does not meet applicable requirements.
-              </p>
-
-              <div className="terms-notice">
-                <strong>No guaranteed business results</strong>
-                <p>
-                  Advertising or promotional services do not guarantee
-                  a specific number of customers, leads, impressions,
-                  enquiries, sales, revenue or other commercial results.
-                </p>
-              </div>
-            </section>
-
-            {/* 8 */}
-            <section id="marketing" className="terms-section">
-              <span className="terms-number">08</span>
-
-              <h2>Marketing Services</h2>
-
-              <p>
-                Where available, IFC BIZGROWTH may provide marketing,
-                promotional-content, advertising-management, social
-                media or related business-growth services.
-              </p>
-
-              <p>
-                The exact scope of a marketing service may depend on the
-                service purchased, agreed deliverables, campaign
-                requirements and information supplied by the business.
-              </p>
-
-              <p>
-                Businesses are responsible for providing accurate
-                information, necessary approvals and materials required
-                to perform the agreed service.
-              </p>
-
-              <p>
-                Marketing services are provided to support business
-                growth and visibility and do not constitute a guarantee
-                of particular commercial outcomes.
+                We may investigate suspected violations and
+                take appropriate action.
               </p>
             </section>
 
-            {/* 9 */}
-            <section id="payments" className="terms-section">
-              <span className="terms-number">09</span>
-
-              <h2>Payments, Pricing &amp; Billing</h2>
+            <section id="advertising">
+              <h2>10. Advertising Services</h2>
 
               <p>
-                Some IFC BIZGROWTH services may require payment. Where
-                payment is required, the applicable price and material
-                payment conditions will be presented before or at the
-                point of purchase.
+                IFC BIZGROWTH may provide advertising
+                opportunities to businesses and other
+                eligible users.
               </p>
 
               <p>
-                You are responsible for providing accurate payment
-                information and ensuring that the payment method used
-                is authorised for the transaction.
+                Advertising services may include sponsored
+                placements, promotional campaigns and other
+                advertising formats.
+              </p>
+
+              <p>Advertisers are responsible for ensuring that:</p>
+
+              <ul>
+                <li>Their advertisements are truthful and not misleading.</li>
+                <li>
+                  They have permission to use submitted
+                  advertising materials.
+                </li>
+                <li>
+                  Their advertised products and services
+                  are lawful.
+                </li>
+                <li>
+                  Their advertisements comply with applicable
+                  advertising laws and platform policies.
+                </li>
+                <li>Their campaign information is accurate.</li>
+              </ul>
+
+              <p>
+                Submitting an advertisement does not guarantee
+                approval, publication, impressions, clicks,
+                leads, sales or business results.
               </p>
 
               <p>
-                Prices may change from time to time. A price change will
-                not alter a transaction that has already been completed,
-                except where otherwise permitted or required by law.
+                We may reject, pause, remove or restrict
+                advertisements that violate our policies
+                or applicable laws.
               </p>
 
               <p>
-                Where refunds are available, they will be handled
-                according to the applicable service terms, refund
-                policy and applicable law.
-              </p>
-
-              <p>
-                IFC BIZGROWTH may use third-party payment providers to
-                process transactions. Payment processing may therefore
-                also be subject to the terms and policies of the
-                applicable payment provider.
+                Additional advertising terms and pricing may
+                be displayed when purchasing advertising services.
               </p>
             </section>
 
-            {/* 10 */}
-            <section id="prohibited" className="terms-section">
-              <span className="terms-number">10</span>
-
-              <h2>Prohibited Activities</h2>
+            <section id="marketing">
+              <h2>11. Marketing Services</h2>
 
               <p>
-                You must not use IFC BIZGROWTH to:
+                IFC BIZGROWTH may make marketing and promotional
+                services available to eligible businesses.
+              </p>
+
+              <p>
+                The exact scope, price, deliverables and timelines
+                of a marketing service will depend on the service
+                description or agreement presented when the
+                request is made.
+              </p>
+
+              <p>
+                Submitting a request does not automatically
+                mean that the service has been accepted
+                or completed.
+              </p>
+
+              <p>
+                Users must provide accurate information and
+                materials needed to deliver the requested service.
+              </p>
+            </section>
+
+            <section id="payments">
+              <h2>12. Payments, Fees and Refunds</h2>
+
+              <p>
+                Some IFC BIZGROWTH services may require payment.
+              </p>
+
+              <p>
+                Before completing a purchase, users should
+                review the applicable price, currency,
+                service description and payment conditions.
+              </p>
+
+              <p>
+                Payments may be processed through third-party
+                payment providers, including Paystack.
+              </p>
+
+              <p>
+                IFC BIZGROWTH may maintain payment orders,
+                transaction references, payment statuses
+                and invoice records to support payment
+                administration.
+              </p>
+
+              <p>
+                Users agree not to misuse payment systems
+                or submit fraudulent payment information.
+              </p>
+
+              <p>
+                Refund eligibility, cancellations and payment
+                disputes are governed by applicable law and
+                the platform's Payments, Refunds and
+                Cancellation Policy.
+              </p>
+
+              <p>
+                Nothing in these Terms removes rights that
+                users cannot legally waive.
+              </p>
+            </section>
+
+            <section id="third-party">
+              <h2>13. Third-Party Services and Links</h2>
+
+              <p>
+                IFC BIZGROWTH may integrate with or link
+                to third-party services, websites and platforms.
+              </p>
+
+              <p>
+                These may include payment providers, hosting
+                providers, email services and external
+                business websites.
+              </p>
+
+              <p>
+                Third-party services operate under their
+                own terms and privacy policies.
+              </p>
+
+              <p>
+                We are not responsible for the independent
+                actions, availability or policies of third-party
+                services, except where applicable law provides
+                otherwise.
+              </p>
+            </section>
+
+            <section id="intellectual-property">
+              <h2>14. Intellectual Property</h2>
+
+              <p>
+                The IFC BIZGROWTH name, branding, website
+                design, software, platform features, original
+                materials and other protected elements may
+                belong to or be lawfully used by IFC Bridge Lab
+                or their respective rights holders.
+              </p>
+
+              <p>
+                You may not copy, reproduce, modify, distribute,
+                sell or commercially exploit protected platform
+                materials without appropriate authorization.
+              </p>
+
+              <p>
+                Users retain rights to content they own,
+                subject to the licence granted under these Terms.
+              </p>
+
+              <p>
+                Nothing in this section transfers ownership
+                of user-owned intellectual property to
+                IFC Bridge Lab.
+              </p>
+            </section>
+
+            <section id="moderation">
+              <h2>15. Moderation, Suspension and Termination</h2>
+
+              <p>
+                We may investigate accounts, listings,
+                advertisements and content where there are
+                reasonable concerns about:
               </p>
 
               <ul>
-                <li>
-                  Commit, facilitate or promote unlawful activity.
-                </li>
+                <li>Fraud or deception.</li>
+                <li>Security threats.</li>
+                <li>Policy violations.</li>
+                <li>Unlawful activities.</li>
+                <li>Misuse of platform features.</li>
+                <li>Harm to users or the platform.</li>
+              </ul>
 
-                <li>
-                  Defraud, deceive or deliberately mislead another
-                  person or business.
-                </li>
+              <p>Depending on the circumstances, we may:</p>
 
-                <li>
-                  Impersonate another person, company or organisation.
-                </li>
+              <ul>
+                <li>Issue warnings.</li>
+                <li>Request additional information.</li>
+                <li>Restrict specific features.</li>
+                <li>Remove content or listings.</li>
+                <li>Suspend accounts.</li>
+                <li>Terminate access to the platform.</li>
+              </ul>
 
-                <li>
-                  Upload or distribute malicious software or harmful
-                  code.
-                </li>
+              <p>
+                Where reasonably possible and legally
+                appropriate, users may be informed of
+                significant restrictions and available
+                review procedures.
+              </p>
 
-                <li>
-                  Attempt to gain unauthorised access to accounts,
-                  systems or platform infrastructure.
-                </li>
+              <p>
+                Users may stop using the platform and request
+                account deletion in accordance with our
+                Privacy Policy and Account Deletion Policy.
+              </p>
+            </section>
 
-                <li>
-                  Manipulate listings, advertising, reviews, rankings
-                  or platform activity through fraudulent means.
-                </li>
+            <section id="availability">
+              <h2>16. Platform Availability and Changes</h2>
 
-                <li>
-                  Submit content that infringes intellectual-property,
-                  privacy or other legal rights.
-                </li>
+              <p>
+                We aim to maintain reliable platform services
+                but do not guarantee uninterrupted access.
+              </p>
 
-                <li>
-                  Use the platform in a manner that could damage,
-                  disable, overburden or interfere with its operation.
-                </li>
+              <p>The platform may occasionally experience:</p>
 
+              <ul>
+                <li>Maintenance.</li>
+                <li>Technical errors.</li>
+                <li>Service interruptions.</li>
+                <li>Security updates.</li>
+                <li>Feature changes.</li>
+                <li>Third-party service failures.</li>
+              </ul>
+
+              <p>
+                We may modify, suspend or discontinue features
+                where reasonably necessary for operational,
+                technical, security or legal reasons.
+              </p>
+
+              <p>
+                Where required by applicable law, users
+                will receive appropriate notice.
+              </p>
+            </section>
+
+            <section id="disclaimers">
+              <h2>17. Disclaimers</h2>
+
+              <p>
+                IFC BIZGROWTH provides business discovery
+                and related digital services.
+              </p>
+
+              <p>Unless expressly stated otherwise, the platform does not:</p>
+
+              <ul>
+                <li>Guarantee the quality of listed businesses.</li>
+                <li>Guarantee the accuracy of every user-submitted listing.</li>
+                <li>Guarantee business transactions between users.</li>
+                <li>Guarantee sales, customers, leads or profits.</li>
                 <li>
-                  Circumvent security, authentication or access
-                  controls.
+                  Act as a party to transactions between
+                  independent businesses and customers.
+                </li>
+                <li>
+                  Guarantee that advertisements will produce
+                  specific results.
                 </li>
               </ul>
-            </section>
-
-            {/* 11 */}
-            <section id="content" className="terms-section">
-              <span className="terms-number">11</span>
-
-              <h2>Content &amp; Intellectual Property</h2>
 
               <p>
-                IFC BIZGROWTH and its licensors retain rights in the
-                platform, software, branding, logos, designs, text,
-                graphics and other materials provided by IFC BIZGROWTH,
-                except where ownership belongs to another party.
+                Users are responsible for conducting appropriate
+                checks before purchasing products, engaging
+                services or entering business agreements
+                with other users.
               </p>
 
               <p>
-                You must not copy, reproduce, modify, distribute,
-                reverse engineer, commercially exploit or otherwise use
-                IFC BIZGROWTH materials except where permitted by law
-                or expressly authorised by IFC BIZGROWTH.
-              </p>
-
-              <p>
-                Businesses retain ownership of content and information
-                that they lawfully own and submit to the platform.
-              </p>
-
-              <p>
-                By submitting content to IFC BIZGROWTH, you grant IFC
-                BIZGROWTH permission to host, reproduce, display,
-                distribute and use that content as reasonably necessary
-                to provide, operate, promote and improve the relevant
-                platform services.
-              </p>
-
-              <p>
-                You represent that you have the necessary rights and
-                permissions to submit the content.
+                Nothing in these Terms excludes responsibilities
+                that applicable law does not permit us to exclude.
               </p>
             </section>
 
-            {/* 12 */}
-            <section id="verification" className="terms-section">
-              <span className="terms-number">12</span>
-
-              <h2>Business Verification</h2>
+            <section id="liability">
+              <h2>18. Limitation of Liability</h2>
 
               <p>
-                IFC BIZGROWTH may offer business verification or
-                verification-related services.
+                To the extent permitted by applicable law,
+                IFC Bridge Lab will not be liable for indirect,
+                incidental or consequential losses arising
+                from the use of IFC BIZGROWTH.
               </p>
 
               <p>
-                Where a business is marked as verified, verification
-                indicates only that IFC BIZGROWTH has completed the
-                applicable verification process or checks associated
-                with that status.
+                This does not exclude liability for matters
+                that cannot legally be excluded or limited,
+                including liability arising from fraud,
+                wilful misconduct or other legally
+                non-excludable conduct.
               </p>
 
               <p>
-                Verification does not constitute a guarantee,
-                endorsement or certification of the business's products,
-                services, financial position, quality, safety,
-                legality, performance or future conduct.
+                Nothing in this section limits any mandatory
+                consumer rights available under applicable law.
               </p>
             </section>
 
-            {/* 13 */}
-            <section id="third-party" className="terms-section">
-              <span className="terms-number">13</span>
-
-              <h2>Third-Party Services &amp; Links</h2>
+            <section id="indemnity">
+              <h2>19. Indemnity</h2>
 
               <p>
-                IFC BIZGROWTH may contain links to or integrations with
-                third-party websites, applications, payment providers,
-                communication services or other external services.
+                To the extent permitted by applicable law,
+                users may be responsible for losses, claims
+                or reasonable costs arising directly from
+                their unlawful conduct, infringement of
+                third-party rights or material violation
+                of these Terms.
               </p>
 
               <p>
-                Third-party services are operated independently from IFC
-                BIZGROWTH and may have their own terms and privacy
-                policies.
-              </p>
-
-              <p>
-                You should review the terms applicable to a third-party
-                service before using it.
+                This section does not require users to
+                indemnify IFC Bridge Lab for losses caused
+                by IFC Bridge Lab's own unlawful conduct
+                or responsibilities that cannot legally
+                be transferred.
               </p>
             </section>
 
-            {/* 14 */}
-            <section id="availability" className="terms-section">
-              <span className="terms-number">14</span>
-
-              <h2>Platform Availability</h2>
+            <section id="privacy">
+              <h2>20. Privacy and Data Protection</h2>
 
               <p>
-                We aim to keep IFC BIZGROWTH available and functioning
-                reliably, but we do not guarantee that the platform will
-                always be available, uninterrupted, error-free or free
-                from technical defects.
+                Your use of IFC BIZGROWTH is also governed
+                by our Privacy Policy.
               </p>
 
               <p>
-                The platform may occasionally be unavailable because
-                of maintenance, upgrades, security measures, technical
-                failures, third-party services, network issues or
-                circumstances outside our reasonable control.
+                The Privacy Policy explains how information
+                is collected, used, stored and shared.
               </p>
+
+              <p>
+                By using the platform, you acknowledge
+                that you have been given access to the
+                Privacy Policy.
+              </p>
+
+              <div className="terms-info-box">
+                <strong>Read our Privacy Policy</strong>
+
+                <p>
+                  Understand how IFC BIZGROWTH handles
+                  personal information and protects
+                  user privacy.
+                </p>
+
+                <a href="/privacy" className="terms-action">
+                  View Privacy Policy
+                </a>
+              </div>
             </section>
 
-            {/* 15 */}
-            <section id="disclaimer" className="terms-section">
-              <span className="terms-number">15</span>
-
-              <h2>Disclaimers</h2>
+            <section id="deletion">
+              <h2>21. Account Deletion</h2>
 
               <p>
-                IFC BIZGROWTH provides a platform through which
-                businesses may present information and promote their
-                products and services.
+                Users may request deletion of their accounts
+                through the available in-app account deletion
+                feature or the designated external deletion
+                request page.
               </p>
 
               <p>
-                Information relating to a business may be supplied or
-                maintained by that business. Users should independently
-                evaluate a business, product or service before entering
-                into a transaction.
+                Account deletion and related personal
+                information requests are handled in accordance
+                with the Privacy Policy and applicable
+                data protection laws.
               </p>
 
               <p>
-                IFC BIZGROWTH does not, merely by listing or displaying
-                a business, guarantee the quality, safety, legality,
-                availability, suitability or performance of that
-                business's products or services.
+                Certain records may be retained where legally
+                required or where another lawful retention
+                basis applies.
               </p>
 
-              <p>
-                Nothing in these Terms removes or limits any right,
-                remedy, warranty or protection that cannot lawfully be
-                excluded or limited under applicable law.
-              </p>
-            </section>
-
-            {/* 16 */}
-            <section id="liability" className="terms-section">
-              <span className="terms-number">16</span>
-
-              <h2>Limitation of Liability</h2>
-
-              <p>
-                To the extent permitted by applicable law, IFC BIZGROWTH
-                and IFC Bridge Lab will not be responsible for losses
-                arising solely from your use of or reliance on
-                information supplied by another user or business,
-                transactions between users and businesses, or the
-                independent acts or omissions of third parties.
-              </p>
-
-              <p>
-                Nothing in these Terms is intended to exclude or limit
-                liability where such exclusion or limitation is
-                prohibited by applicable law, including liability that
-                cannot lawfully be excluded for fraud, certain forms of
-                negligence, defective goods or services, or other
-                protected rights.
-              </p>
-            </section>
-
-            {/* 17 */}
-            <section id="indemnification" className="terms-section">
-              <span className="terms-number">17</span>
-
-              <h2>Indemnification</h2>
-
-              <p>
-                To the extent permitted by applicable law, you agree to
-                be responsible for claims, losses, liabilities, costs
-                and reasonable expenses arising from your unlawful use
-                of the platform, your violation of these Terms, or your
-                infringement of another person's rights.
-              </p>
-
-              <p>
-                This section does not require you to indemnify IFC
-                BIZGROWTH for matters caused by IFC BIZGROWTH's own
-                unlawful conduct or for obligations that cannot lawfully
-                be transferred to you.
-              </p>
-            </section>
-
-            {/* 18 */}
-            <section id="termination" className="terms-section">
-              <span className="terms-number">18</span>
-
-              <h2>Suspension &amp; Termination</h2>
-
-              <p>
-                You may stop using IFC BIZGROWTH at any time, subject to
-                any outstanding obligations relating to services already
-                purchased.
-              </p>
-
-              <p>
-                IFC BIZGROWTH may suspend or terminate an account,
-                listing, campaign or service where reasonably necessary
-                to address a violation of these Terms, suspected fraud,
-                security concerns, unlawful activity, abuse of the
-                platform or other circumstances permitted by applicable
-                law.
-              </p>
-
-              <p>
-                Where appropriate, IFC BIZGROWTH may provide notice and
-                an opportunity to address an issue before taking action.
-                This does not prevent immediate action where necessary
-                for security, legal compliance or protection of users
-                and the platform.
-              </p>
-            </section>
-
-            {/* 19 */}
-            <section id="privacy" className="terms-section">
-              <span className="terms-number">19</span>
-
-              <h2>Privacy</h2>
-
-              <p>
-                Your use of IFC BIZGROWTH may involve the collection
-                and processing of personal information.
-              </p>
-
-              <p>
-                Our handling of personal information is described in our
-                Privacy Policy, which forms part of the legal information
-                governing your use of the platform.
-              </p>
-
-              <p>
-                You should review the Privacy Policy before using
-                services that require personal information.
-              </p>
-
-              <Link
-                href="/privacy"
-                className="terms-inline-link"
-              >
-                Read our Privacy Policy →
-              </Link>
-            </section>
-
-            {/* 20 */}
-            <section id="changes" className="terms-section">
-              <span className="terms-number">20</span>
-
-              <h2>Changes to These Terms</h2>
-
-              <p>
-                We may update these Terms from time to time to reflect
-                changes to our services, technology, legal requirements
-                or business operations.
-              </p>
-
-              <p>
-                When we make changes, we will update the
-                &quot;Last Updated&quot; date shown on this page.
-              </p>
-
-              <p>
-                Where applicable law requires additional notice for
-                material changes, we will provide that notice using
-                an appropriate method.
-              </p>
-            </section>
-
-            {/* 21 */}
-            <section id="law" className="terms-section">
-              <span className="terms-number">21</span>
-
-              <h2>Governing Law &amp; Disputes</h2>
-
-              <p>
-                These Terms are intended to operate in accordance with
-                applicable laws and regulations of the Federal Republic
-                of Nigeria, to the extent those laws apply to your use
-                of IFC BIZGROWTH and the relevant transaction.
-              </p>
-
-              <p>
-                Nothing in these Terms prevents a consumer or other
-                protected person from exercising a mandatory legal right
-                or remedy available under applicable law.
-              </p>
-
-              <p>
-                Where a dispute cannot be resolved directly between the
-                parties, it may be referred to a court or other
-                competent dispute-resolution body with jurisdiction
-                under applicable law.
-              </p>
-            </section>
-
-            {/* 22 */}
-            <section id="contact" className="terms-section">
-              <span className="terms-number">22</span>
-
-              <h2>Contact IFC BIZGROWTH</h2>
-
-              <p>
-                If you have questions about these Terms or require
-                clarification about a service, you can contact us using
-                the details below.
-              </p>
-
-              <div className="terms-contact-box">
-
+              <div className="terms-deletion-box">
                 <div>
-                  <span>General Enquiries</span>
-                  <a href="mailto:email@ifcbizgrowth.africa">
-                    email@ifcbizgrowth.africa
-                  </a>
+                  <span>ACCOUNT MANAGEMENT</span>
+
+                  <strong>Request account deletion</strong>
+
+                  <p>
+                    Visit our dedicated account deletion
+                    page to submit your request.
+                  </p>
                 </div>
 
-                <div>
-                  <span>Customer Support</span>
-                  <a href="mailto:support@ifcbizgrowth.africa">
-                    support@ifcbizgrowth.africa
-                  </a>
-                </div>
+                <a
+                  href="/account/delete"
+                  className="terms-action"
+                >
+                  Delete Account
+                </a>
+              </div>
+            </section>
 
-                <div>
-                  <span>Partnerships</span>
-                  <a href="mailto:partnership@ifcbizgrowth.africa">
-                    partnership@ifcbizgrowth.africa
-                  </a>
-                </div>
+            <section id="governing-law">
+              <h2>22. Governing Law and Dispute Resolution</h2>
 
-                <div>
-                  <span>Phone / WhatsApp</span>
-                  <a href="tel:09129809527">
-                    09129809527
+              <p>
+                These Terms shall be interpreted in accordance
+                with the applicable laws of the Federal Republic
+                of Nigeria, subject to any mandatory laws that
+                apply to users in other jurisdictions.
+              </p>
+
+              <p>
+                Where a dispute arises, the parties should
+                first attempt to resolve it through
+                good-faith communication.
+              </p>
+
+              <p>
+                Where an informal resolution is unsuccessful,
+                the dispute may be referred to a competent
+                court or other legally appropriate
+                dispute-resolution mechanism.
+              </p>
+
+              <p>
+                Nothing in this section removes mandatory
+                legal rights available to users.
+              </p>
+            </section>
+
+            <section id="changes">
+              <h2>23. Changes to These Terms</h2>
+
+              <p>
+                We may update these Terms when our services,
+                operational requirements or legal obligations
+                change.
+              </p>
+
+              <p>
+                The updated version will be published on
+                the IFC BIZGROWTH website with a revised
+                update date.
+              </p>
+
+              <p>
+                Continued use of the platform after updated
+                Terms become effective constitutes acceptance
+                where permitted by applicable law.
+              </p>
+
+              <p>
+                Where affirmative consent or additional
+                notice is legally required, we will follow
+                the applicable requirements.
+              </p>
+            </section>
+
+            <section id="contact">
+              <h2>24. Contact Information</h2>
+
+              <p>
+                For questions, complaints or concerns about
+                these Terms and Conditions, contact:
+              </p>
+
+              <div className="terms-contact-card">
+
+                <span>OFFICIAL CONTACT</span>
+
+                <h3>IFC Bridge Lab</h3>
+
+                <p>
+                  <strong>Platform:</strong> IFC BIZGROWTH
+                </p>
+
+                <p>
+                  <strong>Website:</strong>{" "}
+                  <a href={siteUrl}>
+                    ifcbizgrowth.africa
                   </a>
-                </div>
+                </p>
+
+                <p>
+                  <strong>Email:</strong>{" "}
+                  <a href="mailto:contactus@ifcbizgrowth.africa">
+                    contactus@ifcbizgrowth.africa
+                  </a>
+                </p>
+
+                <a
+                  href="mailto:contactus@ifcbizgrowth.africa"
+                  className="terms-action"
+                >
+                  Contact IFC Bridge Lab
+                </a>
 
               </div>
             </section>
 
-          </article>
+            {/* FOOTER */}
 
-        </div>
-      </section>
+            <div className="terms-end">
 
-      {/* FOOTER */}
-      <footer className="terms-footer">
-        <div className="terms-container">
+              <div className="terms-end-icon">✓</div>
 
-          <div className="terms-footer-main">
-
-            <div className="terms-footer-brand">
-
-              <Image
-                src="/ifc-biz-growth.png"
-                alt="IFC BIZGROWTH"
-                width={160}
-                height={52}
-              />
+              <h2>Thank You for Choosing IFC BIZGROWTH</h2>
 
               <p>
-                Building opportunities for African businesses to grow,
-                connect and reach more customers.
+                We are building a platform that makes
+                discovering businesses and creating
+                digital business connections across
+                Africa easier.
               </p>
 
               <span>
-                An IFC Bridge Lab company
+                IFC BIZGROWTH · Operated by IFC Bridge Lab
               </span>
 
             </div>
 
-            <div className="terms-footer-column">
-              <h3>Company</h3>
-
-              <Link href="/about">About Us</Link>
-              <Link href="/blog">Blog</Link>
-              <Link href="/contact">Contact</Link>
-            </div>
-
-            <div className="terms-footer-column">
-              <h3>Businesses</h3>
-
-              <Link href="/businesses">
-                Find Businesses
-              </Link>
-
-              <Link href="/business/register">
-                Register Business
-              </Link>
-
-              <Link href="/business/login">
-                Business Login
-              </Link>
-            </div>
-
-            <div className="terms-footer-column">
-              <h3>Legal</h3>
-
-              <Link href="/terms">
-                Terms &amp; Conditions
-              </Link>
-
-              <Link href="/privacy">
-                Privacy Policy
-              </Link>
-            </div>
-
-          </div>
-
-          <div className="terms-footer-bottom">
-
-            <span>
-              © {new Date().getFullYear()} IFC BIZGROWTH. All rights reserved.
-            </span>
-
-            <span>
-              An IFC Bridge Lab company
-            </span>
-
-          </div>
-
+          </article>
         </div>
-      </footer>
-
+      </div>
     </main>
   );
-  }
+    }
