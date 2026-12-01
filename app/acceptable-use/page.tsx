@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import "./privacy.css";
+import "../privacy/privacy.css";
 
 const siteUrl = "https://ifcbizgrowth.africa";
 
