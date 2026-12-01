@@ -1,0 +1,384 @@
+/* =====================================================
+   IFC BIZGROWTH — COOKIE POLICY
+===================================================== */
+
+.cookie-page {
+  min-height: 100vh;
+  background: #f5f8fd;
+  color: #24344d;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+.cookie-page * {
+  box-sizing: border-box;
+}
+
+.cookie-container {
+  width: min(1160px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+/* HERO */
+
+.cookie-hero {
+  padding: 76px 0 65px;
+  background: linear-gradient(135deg, #073b8c, #0865d8);
+  color: #fff;
+}
+
+.cookie-label {
+  display: inline-block;
+  margin-bottom: 17px;
+  padding: 7px 13px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 30px;
+  background: rgba(255,255,255,.1);
+  color: #e3efff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.cookie-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(36px, 5vw, 54px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+}
+
+.cookie-hero-description {
+  max-width: 650px;
+  margin: 20px 0 27px;
+  color: #e0ebff;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.cookie-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+  color: #d4e4ff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* LAYOUT */
+
+.cookie-layout {
+  display: grid;
+  grid-template-columns: 255px minmax(0, 1fr);
+  gap: 38px;
+  align-items: start;
+  padding-top: 45px;
+  padding-bottom: 80px;
+}
+
+/* SIDEBAR */
+
+.cookie-sidebar {
+  position: sticky;
+  top: 25px;
+}
+
+.cookie-sidebar-inner {
+  padding: 24px 20px;
+  border: 1px solid #e5ebf4;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(19,55,105,.04);
+}
+
+.cookie-sidebar h2 {
+  margin: 0 0 17px;
+  color: #102d57;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.cookie-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cookie-sidebar nav a {
+  display: block;
+  padding: 9px 10px;
+  border-radius: 7px;
+  color: #63738a;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease;
+}
+
+.cookie-sidebar nav a:hover {
+  background: #edf4ff;
+  color: #075ac4;
+}
+
+/* CONTENT */
+
+.cookie-content {
+  min-width: 0;
+  padding: 42px;
+  border: 1px solid #e7edf5;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(19,55,105,.035);
+}
+
+.cookie-content section {
+  scroll-margin-top: 30px;
+  padding-bottom: 30px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.cookie-content section:last-of-type {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.cookie-content h2 {
+  margin: 0 0 18px;
+  color: #103b78;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -.4px;
+}
+
+.cookie-content h3 {
+  margin: 25px 0 10px;
+  color: #173d70;
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.cookie-content p {
+  margin: 0 0 15px;
+  color: #53647b;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.cookie-content p:last-child {
+  margin-bottom: 0;
+}
+
+.cookie-content ul {
+  margin: 12px 0 20px;
+  padding-left: 23px;
+}
+
+.cookie-content li {
+  padding-left: 4px;
+  margin-bottom: 9px;
+  color: #53647b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.cookie-content li::marker {
+  color: #0870dc;
+}
+
+.cookie-content strong {
+  color: #243d60;
+  font-weight: 750;
+}
+
+.cookie-content a {
+  color: #0865ce;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.cookie-content a:hover {
+  color: #034b9e;
+  text-decoration: underline;
+}
+
+/* TABLE */
+
+.cookie-table-wrapper {
+  width: 100%;
+  margin: 20px 0;
+  overflow-x: auto;
+  border: 1px solid #e4ebf4;
+  border-radius: 10px;
+}
+
+.cookie-table {
+  width: 100%;
+  min-width: 440px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.cookie-table th {
+  padding: 15px 17px;
+  background: #edf4ff;
+  color: #16447f;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.cookie-table td {
+  padding: 15px 17px;
+  border-top: 1px solid #e9eef5;
+  color: #53647b;
+  font-size: 13px;
+  line-height: 1.7;
+  vertical-align: top;
+}
+
+.cookie-table td:first-child {
+  color: #294b76;
+  font-weight: 750;
+}
+
+/* CONTACT */
+
+.cookie-contact-card {
+  margin-top: 20px;
+  padding: 24px;
+  border: 1px solid #dce9fb;
+  border-radius: 11px;
+  background: #f5f9ff;
+}
+
+.cookie-contact-card h3 {
+  margin: 0 0 17px;
+  color: #10458c;
+  font-size: 18px;
+}
+
+.cookie-contact-card p {
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+/* FOOTER */
+
+.cookie-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 35px;
+  padding-top: 22px;
+  border-top: 1px solid #e8edf4;
+}
+
+.cookie-footer p {
+  margin: 0;
+  color: #234d80;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.cookie-footer span {
+  color: #8a98aa;
+  font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .cookie-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .cookie-sidebar {
+    position: static;
+  }
+
+  .cookie-sidebar-inner {
+    padding: 20px;
+  }
+
+  .cookie-sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .cookie-content {
+    padding: 32px;
+  }
+}
+
+@media (max-width: 550px) {
+  .cookie-container {
+    width: min(100% - 28px, 1160px);
+  }
+
+  .cookie-hero {
+    padding: 55px 0 45px;
+  }
+
+  .cookie-hero h1 {
+    font-size: 36px;
+  }
+
+  .cookie-hero-description {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .cookie-meta {
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .cookie-layout {
+    padding-top: 22px;
+    padding-bottom: 45px;
+  }
+
+  .cookie-sidebar nav {
+    grid-template-columns: 1fr;
+  }
+
+  .cookie-content {
+    padding: 23px 18px;
+    border-radius: 11px;
+  }
+
+  .cookie-content h2 {
+    font-size: 19px;
+  }
+
+  .cookie-content h3 {
+    font-size: 15px;
+  }
+
+  .cookie-content p,
+  .cookie-content li {
+    font-size: 13px;
+  }
+
+  .cookie-contact-card {
+    padding: 19px;
+  }
+
+  .cookie-footer {
+    flex-direction: column;
+  }
+}
