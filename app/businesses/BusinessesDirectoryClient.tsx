@@ -1,12 +1,14 @@
 "use client";
 
 import {
-  FormEvent,
+  type FormEvent,
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
+
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 import "./businesses.css";
@@ -57,6 +59,18 @@ type BusinessLocation = {
   business_count: number;
 };
 
+type InitialData = {
+  businesses: DirectoryBusiness[];
+  categories: Category[];
+  locations: BusinessLocation[];
+  hasMore: boolean;
+  loadError: string;
+};
+
+type BusinessesDirectoryClientProps = {
+  initialData: InitialData;
+};
+
 const PAGE_SIZE = 24;
 
 function getInitials(name: string) {
@@ -95,7 +109,9 @@ function BusinessLogo({
 }) {
   const [failed, setFailed] = useState(false);
 
-  const logoUrl = getLogoUrl(business.logo_url);
+  const logoUrl = getLogoUrl(
+    business.logo_url
+  );
 
   if (!logoUrl || failed) {
     return (
@@ -149,7 +165,8 @@ function BusinessCard({
         <div className="business-title-row">
           <h2>{business.business_name}</h2>
 
-          {business.verification_status === "approved" && (
+          {business.verification_status ===
+            "approved" && (
             <span
               className="verification-badge"
               title="Verified business"
@@ -168,13 +185,18 @@ function BusinessCard({
 
         {location && (
           <div className="business-location">
-            <span aria-hidden="true">📍</span>
+            <span aria-hidden="true">
+              📍
+            </span>
+
             <span>{location}</span>
           </div>
         )}
 
         <div className="business-rating">
-          <span aria-hidden="true">★</span>
+          <span aria-hidden="true">
+            ★
+          </span>
 
           <span>
             {business.average_rating !== null
@@ -185,7 +207,9 @@ function BusinessCard({
           </span>
 
           {business.review_count !== null &&
-            Number(business.review_count) > 0 && (
+            Number(
+              business.review_count
+            ) > 0 && (
               <span className="review-count">
                 ({business.review_count})
               </span>
@@ -234,20 +258,26 @@ function BusinessCardSkeleton() {
   );
 }
 
-export default function BusinessesPage() {
-  const [businesses, setBusinesses] = useState<
-    DirectoryBusiness[]
-  >([]);
+export default function BusinessesDirectoryClient({
+  initialData,
+}: BusinessesDirectoryClientProps) {
+  const [businesses, setBusinesses] =
+    useState<DirectoryBusiness[]>(
+      initialData.businesses
+    );
 
-  const [categories, setCategories] = useState<
-    Category[]
-  >([]);
+  const [categories, setCategories] =
+    useState<Category[]>(
+      initialData.categories
+    );
 
-  const [locations, setLocations] = useState<
-    BusinessLocation[]
-  >([]);
+  const [locations, setLocations] =
+    useState<BusinessLocation[]>(
+      initialData.locations
+    );
 
   const [search, setSearch] = useState("");
+
   const [submittedSearch, setSubmittedSearch] =
     useState("");
 
@@ -270,85 +300,27 @@ export default function BusinessesPage() {
     } | null>(null);
 
   const [loading, setLoading] =
-    useState(true);
+    useState(false);
 
   const [locationLoading, setLocationLoading] =
     useState(false);
 
-  const [error, setError] = useState("");
+  const [error, setError] = useState(
+    initialData.loadError
+  );
 
   const [page, setPage] = useState(1);
 
   const [hasMore, setHasMore] =
-    useState(false);
+    useState(initialData.hasMore);
 
   const [initializingUrl, setInitializingUrl] =
     useState(true);
 
-  const loadCategories = useCallback(
-    async () => {
-      const {
-        data,
-        error: categoriesError,
-      } = await supabase
-        .from("business_categories")
-        .select(
-          "id, name, slug, description, is_active, sort_order"
-        )
-        .eq("is_active", true)
-        .order("sort_order", {
-          ascending: true,
-          nullsFirst: false,
-        })
-        .order("name", {
-          ascending: true,
-        });
-
-      if (categoriesError) {
-        console.error(
-          "Unable to load categories:",
-          categoriesError
-        );
-
-        return;
-      }
-
-      setCategories(
-        (data || []) as Category[]
-      );
-    },
-    []
-  );
-
-  const loadLocations = useCallback(
-    async () => {
-      const {
-        data,
-        error: locationsError,
-      } = await supabase.rpc(
-        "get_public_business_locations"
-      );
-
-      if (locationsError) {
-        console.error(
-          "Unable to load locations:",
-          locationsError
-        );
-
-        return;
-      }
-
-      setLocations(
-        (data || []) as BusinessLocation[]
-      );
-    },
-    []
-  );
+  const hasSkippedInitialLoad = useRef(false);
 
   const loadBusinesses = useCallback(
-    async (
-      requestedPage = page
-    ) => {
+    async (requestedPage: number) => {
       setLoading(true);
       setError("");
 
@@ -394,12 +366,12 @@ export default function BusinessesPage() {
 
           p_latitude:
             isNearby
-              ? userCoordinates?.latitude
+              ? userCoordinates.latitude
               : null,
 
           p_longitude:
             isNearby
-              ? userCoordinates?.longitude
+              ? userCoordinates.longitude
               : null,
 
           p_radius_km:
@@ -427,6 +399,7 @@ export default function BusinessesPage() {
         setBusinesses([]);
         setHasMore(false);
         setLoading(false);
+
         setError(
           "Unable to load businesses. Please try again."
         );
@@ -448,7 +421,6 @@ export default function BusinessesPage() {
       setLoading(false);
     },
     [
-      page,
       submittedSearch,
       selectedCountry,
       selectedCity,
@@ -458,17 +430,9 @@ export default function BusinessesPage() {
     ]
   );
 
-  useEffect(() => {
-    loadCategories();
-    loadLocations();
-  }, [
-    loadCategories,
-    loadLocations,
-  ]);
-
   /*
-   * Read /businesses?nearby=true without
-   * requiring useSearchParams/Suspense.
+   * Read /businesses?nearby=true.
+   * This preserves the existing URL behaviour.
    */
   useEffect(() => {
     if (
@@ -477,10 +441,9 @@ export default function BusinessesPage() {
       return;
     }
 
-    const params =
-      new URLSearchParams(
-        window.location.search
-      );
+    const params = new URLSearchParams(
+      window.location.search
+    );
 
     const nearby =
       params.get("nearby") === "true";
@@ -492,94 +455,113 @@ export default function BusinessesPage() {
     setInitializingUrl(false);
   }, []);
 
-  const handleUseLocation =
-    useCallback(() => {
-      if (
-        typeof navigator === "undefined" ||
-        !navigator.geolocation
-      ) {
-        setError(
-          "Location is not supported on this device."
-        );
+  /*
+   * The first page is already fetched by the
+   * server. Do not immediately replace it with
+   * a browser request.
+   *
+   * Subsequent changes to search, filters or
+   * pagination still trigger fresh requests.
+   */
+  useEffect(() => {
+    if (initializingUrl) {
+      return;
+    }
 
+    if (!hasSkippedInitialLoad.current) {
+      hasSkippedInitialLoad.current = true;
+
+      if (!initialData.loadError) {
         return;
       }
-
-      setLocationLoading(true);
-      setError("");
-
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          setUserCoordinates({
-            latitude:
-              position.coords.latitude,
-            longitude:
-              position.coords.longitude,
-          });
-
-          setLocationMode("nearby");
-
-          setSelectedCountry("");
-          setSelectedCity("");
-
-          setPage(1);
-
-          setLocationLoading(false);
-        },
-
-        (positionError) => {
-          console.error(
-            "Unable to get device location:",
-            positionError
-          );
-
-          if (
-            positionError.code ===
-            positionError.PERMISSION_DENIED
-          ) {
-            setError(
-              "Location permission was denied. Please allow location access or select a location instead."
-            );
-          } else if (
-            positionError.code ===
-            positionError.POSITION_UNAVAILABLE
-          ) {
-            setError(
-              "Your device could not determine your location. Please select a location instead."
-            );
-          } else if (
-            positionError.code ===
-            positionError.TIMEOUT
-          ) {
-            setError(
-              "Location request timed out. Please try again."
-            );
-          } else {
-            setError(
-              "Unable to get your location."
-            );
-          }
-
-          setLocationLoading(false);
-        },
-
-        {
-          enableHighAccuracy: false,
-          timeout: 30000,
-          maximumAge: 300000,
-        }
-      );
-    }, []);
-
-  useEffect(() => {
-    if (!initializingUrl) {
-      loadBusinesses(page);
     }
+
+    loadBusinesses(page);
   }, [
     page,
     initializingUrl,
     loadBusinesses,
+    initialData.loadError,
   ]);
+
+  const handleUseLocation = useCallback(() => {
+    if (
+      typeof navigator === "undefined" ||
+      !navigator.geolocation
+    ) {
+      setError(
+        "Location is not supported on this device."
+      );
+
+      return;
+    }
+
+    setLocationLoading(true);
+    setError("");
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setUserCoordinates({
+          latitude:
+            position.coords.latitude,
+
+          longitude:
+            position.coords.longitude,
+        });
+
+        setLocationMode("nearby");
+
+        setSelectedCountry("");
+        setSelectedCity("");
+
+        setPage(1);
+
+        setLocationLoading(false);
+      },
+
+      (positionError) => {
+        console.error(
+          "Unable to get device location:",
+          positionError
+        );
+
+        if (
+          positionError.code ===
+          positionError.PERMISSION_DENIED
+        ) {
+          setError(
+            "Location permission was denied. Please allow location access or select a location instead."
+          );
+        } else if (
+          positionError.code ===
+          positionError.POSITION_UNAVAILABLE
+        ) {
+          setError(
+            "Your device could not determine your location. Please select a location instead."
+          );
+        } else if (
+          positionError.code ===
+          positionError.TIMEOUT
+        ) {
+          setError(
+            "Location request timed out. Please try again."
+          );
+        } else {
+          setError(
+            "Unable to get your location."
+          );
+        }
+
+        setLocationLoading(false);
+      },
+
+      {
+        enableHighAccuracy: false,
+        timeout: 30000,
+        maximumAge: 300000,
+      }
+    );
+  }, []);
 
   const handleSearch = (
     event: FormEvent
@@ -587,6 +569,7 @@ export default function BusinessesPage() {
     event.preventDefault();
 
     setPage(1);
+
     setSubmittedSearch(
       search.trim()
     );
@@ -651,20 +634,18 @@ export default function BusinessesPage() {
       BusinessLocation
     >();
 
-    locations.forEach(
-      (location) => {
-        if (
-          !unique.has(
-            location.country_code
-          )
-        ) {
-          unique.set(
-            location.country_code,
-            location
-          );
-        }
+    locations.forEach((location) => {
+      if (
+        !unique.has(
+          location.country_code
+        )
+      ) {
+        unique.set(
+          location.country_code,
+          location
+        );
       }
-    );
+    });
 
     return Array.from(
       unique.values()
@@ -793,9 +774,7 @@ export default function BusinessesPage() {
                 type="search"
                 value={search}
                 onChange={(event) =>
-                  setSearch(
-                    event.target.value
-                  )
+                  setSearch(event.target.value)
                 }
                 placeholder="Search businesses, services or brands..."
                 aria-label="Search businesses"
@@ -844,14 +823,11 @@ export default function BusinessesPage() {
               selectedCountry ||
               selectedCity ||
               selectedCategory ||
-              locationMode ===
-                "nearby") && (
+              locationMode === "nearby") && (
               <button
                 type="button"
                 className="clear-filters"
-                onClick={
-                  clearFilters
-                }
+                onClick={clearFilters}
               >
                 Clear filters
               </button>
@@ -874,16 +850,14 @@ export default function BusinessesPage() {
                   All categories
                 </option>
 
-                {categories.map(
-                  (category) => (
-                    <option
-                      key={category.id}
-                      value={category.id}
-                    >
-                      {category.name}
-                    </option>
-                  )
-                )}
+                {categories.map((category) => (
+                  <option
+                    key={category.id}
+                    value={category.id}
+                  >
+                    {category.name}
+                  </option>
+                ))}
               </select>
             </label>
 
@@ -902,22 +876,14 @@ export default function BusinessesPage() {
                   All countries
                 </option>
 
-                {countryOptions.map(
-                  (country) => (
-                    <option
-                      key={
-                        country.country_code
-                      }
-                      value={
-                        country.country_code
-                      }
-                    >
-                      {
-                        country.country_code
-                      }
-                    </option>
-                  )
-                )}
+                {countryOptions.map((country) => (
+                  <option
+                    key={country.country_code}
+                    value={country.country_code}
+                  >
+                    {country.country_code}
+                  </option>
+                ))}
               </select>
             </label>
 
@@ -932,8 +898,7 @@ export default function BusinessesPage() {
                   )
                 }
                 disabled={
-                  availableCities.length ===
-                  0
+                  availableCities.length === 0
                 }
               >
                 <option value="">
@@ -941,15 +906,10 @@ export default function BusinessesPage() {
                 </option>
 
                 {availableCities.map(
-                  (
-                    location,
-                    index
-                  ) => (
+                  (location, index) => (
                     <option
                       key={`${location.country_code}-${location.city}-${index}`}
-                      value={
-                        location.city || ""
-                      }
+                      value={location.city || ""}
                     >
                       {location.city ||
                         "Unknown city"}
@@ -962,28 +922,20 @@ export default function BusinessesPage() {
             <button
               type="button"
               className={`nearby-filter-button ${
-                locationMode ===
-                "nearby"
+                locationMode === "nearby"
                   ? "active"
                   : ""
               }`}
-              onClick={
-                handleUseLocation
-              }
-              disabled={
-                locationLoading
-              }
+              onClick={handleUseLocation}
+              disabled={locationLoading}
             >
-              <span>
-                📍
-              </span>
+              <span>📍</span>
 
               {locationLoading
                 ? "Locating..."
-                : locationMode ===
-                  "nearby"
-                ? "Near me"
-                : "Find near me"}
+                : locationMode === "nearby"
+                  ? "Near me"
+                  : "Find near me"}
             </button>
           </div>
         </section>
@@ -996,12 +948,11 @@ export default function BusinessesPage() {
               </span>
 
               <h2>
-                {locationMode ===
-                "nearby"
+                {locationMode === "nearby"
                   ? "Businesses Near You"
                   : submittedSearch
-                  ? `Results for "${submittedSearch}"`
-                  : "All Businesses"}
+                    ? `Results for "${submittedSearch}"`
+                    : "All Businesses"}
               </h2>
             </div>
 
@@ -1014,16 +965,13 @@ export default function BusinessesPage() {
             <div className="business-grid">
               {Array.from({
                 length: 8,
-              }).map(
-                (_, index) => (
-                  <BusinessCardSkeleton
-                    key={index}
-                  />
-                )
-              )}
+              }).map((_, index) => (
+                <BusinessCardSkeleton
+                  key={index}
+                />
+              ))}
             </div>
-          ) : businesses.length ===
-            0 ? (
+          ) : businesses.length === 0 ? (
             <div className="empty-results">
               <div className="empty-icon">
                 🔎
@@ -1040,9 +988,7 @@ export default function BusinessesPage() {
 
               <button
                 type="button"
-                onClick={
-                  clearFilters
-                }
+                onClick={clearFilters}
                 className="empty-button"
               >
                 Clear filters
@@ -1051,37 +997,23 @@ export default function BusinessesPage() {
           ) : (
             <>
               <div className="business-grid">
-                {businesses.map(
-                  (business) => (
-                    <BusinessCard
-                      key={
-                        business.business_id
-                      }
-                      business={
-                        business
-                      }
-                    />
-                  )
-                )}
+                {businesses.map((business) => (
+                  <BusinessCard
+                    key={business.business_id}
+                    business={business}
+                  />
+                ))}
               </div>
 
-              {(page > 1 ||
-                hasMore) && (
+              {(page > 1 || hasMore) && (
                 <div className="pagination">
                   <button
                     type="button"
                     className="pagination-button"
-                    disabled={
-                      page === 1 ||
-                      loading
-                    }
+                    disabled={page === 1 || loading}
                     onClick={() =>
-                      setPage(
-                        (current) =>
-                          Math.max(
-                            1,
-                            current - 1
-                          )
+                      setPage((current) =>
+                        Math.max(1, current - 1)
                       )
                     }
                   >
@@ -1095,14 +1027,10 @@ export default function BusinessesPage() {
                   <button
                     type="button"
                     className="pagination-button primary"
-                    disabled={
-                      !hasMore ||
-                      loading
-                    }
+                    disabled={!hasMore || loading}
                     onClick={() =>
-                      setPage(
-                        (current) =>
-                          current + 1
+                      setPage((current) =>
+                        current + 1
                       )
                     }
                   >
@@ -1241,11 +1169,7 @@ export default function BusinessesPage() {
               strokeLinecap="round"
               strokeLinejoin="round"
             >
-              <circle
-                cx="11"
-                cy="11"
-                r="7"
-              />
+              <circle cx="11" cy="11" r="7" />
               <path d="m20 20-4-4" />
             </svg>
           </span>
@@ -1268,34 +1192,10 @@ export default function BusinessesPage() {
               strokeLinecap="round"
               strokeLinejoin="round"
             >
-              <rect
-                x="4"
-                y="4"
-                width="6"
-                height="6"
-                rx="1"
-              />
-              <rect
-                x="14"
-                y="4"
-                width="6"
-                height="6"
-                rx="1"
-              />
-              <rect
-                x="4"
-                y="14"
-                width="6"
-                height="6"
-                rx="1"
-              />
-              <rect
-                x="14"
-                y="14"
-                width="6"
-                height="6"
-                rx="1"
-              />
+              <rect x="4" y="4" width="6" height="6" rx="1" />
+              <rect x="14" y="4" width="6" height="6" rx="1" />
+              <rect x="4" y="14" width="6" height="6" rx="1" />
+              <rect x="14" y="14" width="6" height="6" rx="1" />
             </svg>
           </span>
 
@@ -1318,11 +1218,7 @@ export default function BusinessesPage() {
               strokeLinejoin="round"
             >
               <path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" />
-              <circle
-                cx="12"
-                cy="9"
-                r="2.5"
-              />
+              <circle cx="12" cy="9" r="2.5" />
             </svg>
           </span>
 
@@ -1340,21 +1236,9 @@ export default function BusinessesPage() {
               height="20"
               fill="currentColor"
             >
-              <circle
-                cx="5"
-                cy="12"
-                r="1.7"
-              />
-              <circle
-                cx="12"
-                cy="12"
-                r="1.7"
-              />
-              <circle
-                cx="19"
-                cy="12"
-                r="1.7"
-              />
+              <circle cx="5" cy="12" r="1.7" />
+              <circle cx="12" cy="12" r="1.7" />
+              <circle cx="19" cy="12" r="1.7" />
             </svg>
           </span>
 
