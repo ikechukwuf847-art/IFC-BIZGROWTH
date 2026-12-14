@@ -11,9 +11,11 @@ export const metadata: Metadata = {
   title: "Discover African Businesses, Products and Services",
   description:
     "Discover businesses, products and services across Africa. Explore business categories, find local companies, compare businesses and connect with brands.",
+
   alternates: {
     canonical: `${SITE_URL}/discover`,
   },
+
   openGraph: {
     type: "website",
     locale: "en_NG",
@@ -23,6 +25,7 @@ export const metadata: Metadata = {
     description:
       "Explore businesses, products and services across Africa. Find companies, discover local brands and connect with businesses.",
   },
+
   twitter: {
     card: "summary_large_image",
     site: "@ifcbizgrowth",
@@ -30,6 +33,7 @@ export const metadata: Metadata = {
     description:
       "Find businesses, products and services across Africa with IFC BIZGROWTH.",
   },
+
   robots: {
     index: true,
     follow: true,
@@ -139,23 +143,9 @@ export default async function DiscoverPage() {
       .eq("ad_campaigns.status", "active"),
   ]);
 
-  if (categoriesResult.error) {
-    console.error(
-      "Unable to load discover categories:",
-      categoriesResult.error
-    );
-  }
-
-  if (locationsResult.error) {
-    console.error(
-      "Unable to load discover locations:",
-      locationsResult.error
-    );
-  }
-
   if (businessesResult.error) {
     console.error(
-      "Unable to load initial business directory:",
+      "Unable to load initial public businesses:",
       businessesResult.error
     );
   }
@@ -167,9 +157,23 @@ export default async function DiscoverPage() {
     );
   }
 
+  if (categoriesResult.error) {
+    console.error(
+      "Unable to load business categories:",
+      categoriesResult.error
+    );
+  }
+
+  if (locationsResult.error) {
+    console.error(
+      "Unable to load business locations:",
+      locationsResult.error
+    );
+  }
+
   if (advertisementsResult.error) {
     console.error(
-      "Unable to load initial advertisements:",
+      "Unable to load featured advertisements:",
       advertisementsResult.error
     );
   }
@@ -209,8 +213,13 @@ export default async function DiscoverPage() {
         ends_at: campaign.ends_at ?? null,
       };
     })
-    .filter(Boolean)
-    .filter((advertisement: any) => {
+    .filter(
+      (
+        advertisement
+      ): advertisement is NonNullable<typeof advertisement> =>
+        advertisement !== null
+    )
+    .filter((advertisement) => {
       if (
         advertisement.starts_at &&
         new Date(advertisement.starts_at).getTime() > now
@@ -248,32 +257,38 @@ export default async function DiscoverPage() {
     );
   }
 
-  const featuredAdvertisements = eligibleAdvertisements
-    .map((advertisement: any) => {
+  /*
+   * flatMap ensures that null values are excluded
+   * and TypeScript infers a non-null result.
+   */
+  const featuredAdvertisements = eligibleAdvertisements.flatMap(
+    (advertisement) => {
       const business = directoryById.get(
         advertisement.business_id
       );
 
       if (!business) {
-        return null;
+        return [];
       }
 
-      return {
-        advertisement,
-        business,
-      };
-    })
-    .filter(Boolean);
+      return [
+        {
+          advertisement,
+          business,
+        },
+      ];
+    }
+  );
 
   const advertisedBusinessIds = new Set(
     featuredAdvertisements.map(
-      (item: any) => item.business.business_id
+      (item) => item.business.business_id
     )
   );
 
   const featuredBusinesses = [
     ...featuredAdvertisements.map(
-      (item: any) => item.business
+      (item) => item.business
     ),
     ...regularFeatured.filter(
       (business: any) =>
