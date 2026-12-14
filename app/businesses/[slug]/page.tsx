@@ -189,6 +189,277 @@ function safeJsonLd(value: unknown): string {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Schema.org business type mapping                                          */
+/* -------------------------------------------------------------------------- */
+
+function normalizeSchemaText(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function getBusinessSchemaType(
+  categories: Category[],
+  subcategories: Subcategory[]
+): string {
+  /*
+   * Specific subcategory matches take priority.
+   * The first matching rule is used.
+   */
+
+  const schemaRules: Array<{
+    pattern: RegExp;
+    type: string;
+  }> = [
+    /* Food and restaurants */
+
+    {
+      pattern: /\brestaurant\b|\beatery\b|\bdining\b/,
+      type: "Restaurant",
+    },
+    {
+      pattern: /\bbakery\b|\bbakeries\b/,
+      type: "Bakery",
+    },
+    {
+      pattern: /\bcafe\b|\bcoffee shop\b|\bcoffee house\b/,
+      type: "CafeOrCoffeeShop",
+    },
+    {
+      pattern: /\bbar\b|\bpub\b/,
+      type: "BarOrPub",
+    },
+    {
+      pattern: /\bcaterer\b|\bcatering\b|\bfood vendor\b|\bfood service\b/,
+      type: "FoodEstablishment",
+    },
+
+    /* Fashion and beauty */
+
+    {
+      pattern: /\bhair salon\b|\bhairdresser\b|\bbarber shop\b|\bbarbershop\b/,
+      type: "HairSalon",
+    },
+    {
+      pattern: /\bbeauty salon\b|\bbeauty spa\b|\bnail salon\b|\bspa\b/,
+      type: "BeautySalon",
+    },
+    {
+      pattern: /\bclothing store\b|\bfashion store\b|\bapparel store\b/,
+      type: "ClothingStore",
+    },
+    {
+      pattern: /\bjewelry store\b|\bjewellery store\b/,
+      type: "JewelryStore",
+    },
+
+    /* Furniture and interior */
+
+    {
+      pattern: /\bfurniture store\b|\bfurniture showroom\b/,
+      type: "FurnitureStore",
+    },
+    {
+      pattern: /\bhome goods store\b|\bhome furnishing store\b/,
+      type: "HomeGoodsStore",
+    },
+
+    /* Real estate */
+
+    {
+      pattern: /\breal estate agent\b|\breal estate agency\b|\bproperty agent\b/,
+      type: "RealEstateAgent",
+    },
+
+    /* Construction and engineering */
+
+    {
+      pattern: /\bgeneral contractor\b|\bbuilding contractor\b|\bconstruction contractor\b/,
+      type: "GeneralContractor",
+    },
+
+    /* Education */
+
+    {
+      pattern: /\buniversity\b|\bcollege\b/,
+      type: "CollegeOrUniversity",
+    },
+    {
+      pattern: /\bschool\b|\bacademy\b/,
+      type: "School",
+    },
+    {
+      pattern: /\btraining center\b|\btraining centre\b|\btutoring\b|\btutor\b/,
+      type: "EducationalOrganization",
+    },
+
+    /* Health and wellness */
+
+    {
+      pattern: /\bpharmacy\b|\bchemist\b/,
+      type: "Pharmacy",
+    },
+    {
+      pattern: /\bdental clinic\b|\bdentist\b/,
+      type: "Dentist",
+    },
+    {
+      pattern: /\bhospital\b/,
+      type: "Hospital",
+    },
+    {
+      pattern: /\bmedical clinic\b|\bhealth clinic\b/,
+      type: "MedicalClinic",
+    },
+    {
+      pattern: /\bfitness center\b|\bfitness centre\b|\bgym\b/,
+      type: "HealthClub",
+    },
+
+    /* Professional services */
+
+    {
+      pattern: /\blaw firm\b|\blawyer\b|\blegal service\b|\bsolicitor\b/,
+      type: "LegalService",
+    },
+    {
+      pattern: /\baccounting firm\b|\baccountant\b|\baccounting service\b/,
+      type: "AccountingService",
+    },
+
+    /* Retail and shopping */
+
+    {
+      pattern: /\bsupermarket\b|\bgrocery store\b/,
+      type: "GroceryStore",
+    },
+    {
+      pattern: /\bbookstore\b|\bbook shop\b|\bbook store\b/,
+      type: "BookStore",
+    },
+    {
+      pattern: /\belectronics store\b|\belectronic shop\b/,
+      type: "ElectronicsStore",
+    },
+    {
+      pattern: /\bhardware store\b|\bbuilding materials store\b/,
+      type: "HardwareStore",
+    },
+
+    /* Automotive */
+
+    {
+      pattern: /\bcar dealership\b|\bauto dealer\b|\bvehicle dealer\b/,
+      type: "AutoDealer",
+    },
+    {
+      pattern: /\bauto repair\b|\bcar repair\b|\bmechanic\b|\bvehicle repair\b/,
+      type: "AutoRepair",
+    },
+    {
+      pattern: /\bauto parts\b|\bcar parts\b/,
+      type: "AutoPartsStore",
+    },
+
+    /* Finance */
+
+    {
+      pattern: /\bbank\b|\bcredit union\b/,
+      type: "BankOrCreditUnion",
+    },
+
+    /* Hospitality and travel */
+
+    {
+      pattern: /\bhotel\b|\bhotels\b/,
+      type: "Hotel",
+    },
+    {
+      pattern: /\btravel agency\b|\btour operator\b/,
+      type: "TravelAgency",
+    },
+
+    /* Events and recreation */
+
+    {
+      pattern: /\bevent venue\b|\bconference venue\b|\bbanquet hall\b/,
+      type: "EventVenue",
+    },
+
+    /* Logistics and transportation */
+
+    {
+      pattern: /\btaxi service\b|\btaxi company\b/,
+      type: "TaxiService",
+    },
+    {
+      pattern: /\bmoving company\b|\brelocation service\b/,
+      type: "MovingCompany",
+    },
+
+    /* Home and building */
+
+    {
+      pattern: /\bhome improvement\b|\bhome renovation\b/,
+      type: "HomeAndConstructionBusiness",
+    },
+  ];
+
+  /*
+   * Match against actual assigned subcategory names and slugs.
+   */
+
+  const subcategoryTexts = subcategories.map((subcategory) =>
+    normalizeSchemaText(
+      `${subcategory.name} ${subcategory.slug} ${subcategory.description ?? ""}`
+    )
+  );
+
+  for (const rule of schemaRules) {
+    if (subcategoryTexts.some((text) => rule.pattern.test(text))) {
+      return rule.type;
+    }
+  }
+
+  /*
+   * Conservative category-level fallbacks.
+   * These are used only when no specific subcategory matched.
+   */
+
+  const categorySlugs = categories.map((category) =>
+    normalizeSchemaText(category.slug)
+  );
+
+  if (categorySlugs.includes("food restaurants")) {
+    return "FoodEstablishment";
+  }
+
+  if (categorySlugs.includes("education")) {
+    return "EducationalOrganization";
+  }
+
+  if (categorySlugs.includes("retail shopping")) {
+    return "Store";
+  }
+
+  if (categorySlugs.includes("automotive")) {
+    return "AutomotiveBusiness";
+  }
+
+  if (categorySlugs.includes("finance business")) {
+    return "FinancialService";
+  }
+
+  /*
+   * Do not guess a specific type for ambiguous categories.
+   */
+
+  return "Organization";
+}
+
+/* -------------------------------------------------------------------------- */
 /* Server-side business data                                                  */
 /* -------------------------------------------------------------------------- */
 
@@ -399,8 +670,6 @@ const getBusinessProfile = cache(
         .in("id", subcategoryIds)
         .eq("is_active", true);
 
-      // Only include subcategories belonging to the business's assigned
-      // active categories.
       if (categoryIds.length > 0) {
         subcategoryQuery = subcategoryQuery.in(
           "category_id",
@@ -444,7 +713,7 @@ export async function generateMetadata({
 
   if (!profile) {
     return {
-      title: "Business Not Found | IFC BIZGROWTH",
+      title: "Business Not Found",
       robots: {
         index: false,
         follow: false,
@@ -457,8 +726,8 @@ export async function generateMetadata({
   const locationText = getLocationText(location, countryName);
 
   const title = locationText
-    ? `${business.name} in ${locationText} | IFC BIZGROWTH`
-    : `${business.name} | IFC BIZGROWTH`;
+    ? `${business.name} in ${locationText}`
+    : business.name;
 
   const description = getMetadataDescription(
     business,
@@ -553,40 +822,74 @@ export default async function BusinessProfilePage({
   /* Structured data                                                         */
   /* ---------------------------------------------------------------------- */
 
+  const schemaType = getBusinessSchemaType(
+    categories,
+    subcategories
+  );
+
+  const addressLines = [
+    location?.address_line_1,
+    location?.address_line_2,
+  ]
+    .filter(Boolean)
+    .join(", ");
+
+  const streetAddress =
+    addressLines || location?.address || null;
+
   const postalAddress =
-    location && (location.city || location.address || location.address_line_1)
+    location &&
+    (
+      streetAddress ||
+      location.city ||
+      location.state_region ||
+      location.postal_code
+    )
       ? {
           "@type": "PostalAddress",
-          ...(location.address_line_1
-            ? { streetAddress: location.address_line_1 }
-            : location.address
-              ? { streetAddress: location.address }
-              : {}),
-          ...(location.address_line_2
-            ? { postOfficeBoxNumber: location.address_line_2 }
+          ...(streetAddress ? { streetAddress } : {}),
+          ...(location.city
+            ? { addressLocality: location.city }
             : {}),
-          ...(location.city ? { addressLocality: location.city } : {}),
           ...(location.state_region
             ? { addressRegion: location.state_region }
             : {}),
           ...(location.postal_code
             ? { postalCode: location.postal_code }
             : {}),
-          ...(countryName ? { addressCountry: countryName } : {}),
+          ...(countryName
+            ? { addressCountry: countryName }
+            : location.country_code
+              ? { addressCountry: location.country_code }
+              : {}),
         }
       : null;
 
+  const sameAsUrls = [
+    websiteUrl,
+    ...publicSocialUrls,
+  ].filter((url): url is string => Boolean(url));
+
   const structuredData = {
     "@context": "https://schema.org",
+
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": schemaType,
         "@id": `${canonicalUrl}#business`,
+
         name: business.name,
+
         url: canonicalUrl,
+
         ...(business.description
-          ? { description: cleanDescription(business.description) }
+          ? {
+              description: cleanDescription(
+                business.description
+              ),
+            }
           : {}),
+
         ...(logoUrl
           ? {
               logo: {
@@ -596,31 +899,52 @@ export default async function BusinessProfilePage({
               image: logoUrl,
             }
           : {}),
-        ...(business.email ? { email: business.email } : {}),
-        ...(business.phone ? { telephone: business.phone } : {}),
-        ...(websiteUrl ? { sameAs: [websiteUrl, ...publicSocialUrls] } : {}),
-        ...(!websiteUrl && publicSocialUrls.length > 0
-          ? { sameAs: publicSocialUrls }
+
+        ...(business.email
+          ? { email: business.email }
           : {}),
-        ...(postalAddress ? { address: postalAddress } : {}),
+
+        ...(business.phone
+          ? { telephone: business.phone }
+          : {}),
+
+        ...(sameAsUrls.length > 0
+          ? { sameAs: [...new Set(sameAsUrls)] }
+          : {}),
+
+        ...(postalAddress
+          ? { address: postalAddress }
+          : {}),
       },
+
       {
         "@type": "WebPage",
+
         "@id": `${canonicalUrl}#webpage`,
+
         url: canonicalUrl,
+
         name: business.name,
-        description: getMetadataDescription(business, locationText),
+
+        description: getMetadataDescription(
+          business,
+          locationText
+        ),
+
         isPartOf: {
           "@type": "WebSite",
           "@id": `${siteUrl}/#website`,
           name: "IFC BIZGROWTH",
           url: siteUrl,
         },
+
         about: {
           "@id": `${canonicalUrl}#business`,
         },
+
         publisher: {
           "@type": "Organization",
+          "@id": `${parentUrl}/#organization`,
           name: "IFC Bridge Lab",
           url: parentUrl,
         },
@@ -649,4 +973,4 @@ export default async function BusinessProfilePage({
       />
     </>
   );
-    }
+  }
