@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import "../privacy/privacy.css";
 
 const siteUrl = "https://ifcbizgrowth.africa";
+const officialEmail = "contactus@ifcbizgrowth.africa";
+const officialPhone = "+234 708 692 2028";
+const phoneLink = "+234708692028";
+const effectiveDate = "1 December 2026";
 
 export const metadata: Metadata = {
   title: "Business Listing and Verification Policy | IFC BIZGROWTH",
@@ -11,16 +16,21 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${siteUrl}/business-listing-policy`,
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     title: "Business Listing and Verification Policy | IFC BIZGROWTH",
     description:
       "Understand the requirements for creating, managing and verifying business listings on IFC BIZGROWTH.",
     url: `${siteUrl}/business-listing-policy`,
     siteName: "IFC BIZGROWTH",
-    type: "website",
+    type: "article",
+    locale: "en_NG",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Business Listing and Verification Policy | IFC BIZGROWTH",
     description:
       "Understand the requirements for creating, managing and verifying business listings on IFC BIZGROWTH.",
@@ -56,7 +66,7 @@ function Section({
 }: {
   id: string;
   title: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <section className="privacy-section" id={id}>
@@ -69,8 +79,8 @@ function Section({
 function BulletList({ items }: { items: string[] }) {
   return (
     <ul>
-      {items.map((item, index) => (
-        <li key={index}>{item}</li>
+      {items.map((item) => (
+        <li key={item}>{item}</li>
       ))}
     </ul>
   );
@@ -79,8 +89,8 @@ function BulletList({ items }: { items: string[] }) {
 function NumberedList({ items }: { items: string[] }) {
   return (
     <ol>
-      {items.map((item, index) => (
-        <li key={index}>{item}</li>
+      {items.map((item) => (
+        <li key={item}>{item}</li>
       ))}
     </ol>
   );
@@ -116,10 +126,10 @@ export default function BusinessListingPolicyPage() {
               <strong>Operated by:</strong> IFC Bridge Lab
             </span>
             <span>
-              <strong>Effective Date:</strong> 1 December 2026
+              <strong>Effective Date:</strong> {effectiveDate}
             </span>
             <span>
-              <strong>Last Updated:</strong> 1 December 2026
+              <strong>Last Updated:</strong> {effectiveDate}
             </span>
           </div>
         </header>
@@ -139,13 +149,21 @@ export default function BusinessListingPolicyPage() {
 
               <div className="privacy-sidebar-contact">
                 <h4>Need assistance?</h4>
+
                 <p>
                   Contact our team if you have questions about business
                   listings or verification.
                 </p>
-                <a href="mailto:contactus@ifcbizgrowth.africa">
+
+                <a href={`mailto:${officialEmail}`}>
                   Contact Support
                 </a>
+
+                <p>
+                  <a href={`tel:${phoneLink}`}>
+                    {officialPhone}
+                  </a>
+                </p>
               </div>
             </div>
           </aside>
@@ -181,7 +199,8 @@ export default function BusinessListingPolicyPage() {
 
               <p>
                 By creating or managing a business listing, you agree to
-                comply with this policy, our Terms and Conditions and
+                comply with this policy, our{" "}
+                <Link href="/terms">Terms and Conditions</Link> and
                 applicable laws.
               </p>
             </Section>
@@ -546,8 +565,8 @@ export default function BusinessListingPolicyPage() {
               </p>
 
               <p>
-                Users submitting reviews must comply with the platform's
-                Acceptable Use Policy.
+                Users submitting reviews must comply with the platform's{" "}
+                <Link href="/acceptable-use">Acceptable Use Policy</Link>.
               </p>
 
               <p>
@@ -696,13 +715,20 @@ export default function BusinessListingPolicyPage() {
 
                 <p>
                   <strong>Website:</strong>{" "}
-                  <a href={siteUrl}>https://ifcbizgrowth.africa</a>
+                  <a href={siteUrl}>{siteUrl}</a>
                 </p>
 
                 <p>
                   <strong>Email:</strong>{" "}
-                  <a href="mailto:contactus@ifcbizgrowth.africa">
-                    contactus@ifcbizgrowth.africa
+                  <a href={`mailto:${officialEmail}`}>
+                    {officialEmail}
+                  </a>
+                </p>
+
+                <p>
+                  <strong>Phone:</strong>{" "}
+                  <a href={`tel:${phoneLink}`}>
+                    {officialPhone}
                   </a>
                 </p>
               </div>
@@ -710,7 +736,9 @@ export default function BusinessListingPolicyPage() {
 
             <div className="privacy-end">
               <div className="privacy-end-icon">✓</div>
+
               <h2>End of Business Listing and Verification Policy</h2>
+
               <p>
                 Thank you for helping maintain accurate, reliable and
                 trustworthy business information on IFC BIZGROWTH.
@@ -719,6 +747,7 @@ export default function BusinessListingPolicyPage() {
 
             <div className="privacy-deletion-box">
               <h3>Explore our other policies</h3>
+
               <p>
                 Learn more about the rules and practices governing IFC
                 BIZGROWTH.
@@ -729,6 +758,13 @@ export default function BusinessListingPolicyPage() {
                 <Link href="/acceptable-use">Acceptable Use Policy</Link>
                 <Link href="/cookies">Cookie Policy</Link>
                 <Link href="/terms">Terms and Conditions</Link>
+                <Link href="/advertising-policy">Advertising Policy</Link>
+                <Link href="/payments-refunds-cancellation">
+                  Payments, Refunds and Cancellation Policy
+                </Link>
+                <Link href="/intellectual-property-policy">
+                  Intellectual Property Policy
+                </Link>
               </div>
             </div>
           </article>
@@ -736,4 +772,4 @@ export default function BusinessListingPolicyPage() {
       </div>
     </main>
   );
-      }
+  }
