@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./terms.css";
 
 const siteUrl = "https://ifcbizgrowth.africa";
+const officialEmail = "contactus@ifcbizgrowth.africa";
+const officialPhone = "+234 708 692 2028";
+const phoneLink = "+234708692028";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions | IFC BIZGROWTH",
@@ -32,7 +36,7 @@ export const metadata: Metadata = {
   },
 
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Terms and Conditions | IFC BIZGROWTH",
     description:
       "Understand the terms and responsibilities associated with using IFC BIZGROWTH.",
@@ -75,7 +79,7 @@ export default function TermsPage() {
 
         <header className="terms-header">
           <div className="terms-breadcrumb">
-            <a href="/">Home</a>
+            <Link href="/">Home</Link>
             <span>/</span>
             <span>Terms and Conditions</span>
           </div>
@@ -137,8 +141,12 @@ export default function TermsPage() {
                   about these Terms.
                 </p>
 
-                <a href="mailto:contactus@ifcbizgrowth.africa">
+                <a href={`mailto:${officialEmail}`}>
                   Contact Us
+                </a>
+
+                <a href={`tel:${phoneLink}`}>
+                  {officialPhone}
                 </a>
               </div>
 
@@ -867,9 +875,9 @@ export default function TermsPage() {
                   user privacy.
                 </p>
 
-                <a href="/privacy" className="terms-action">
+                <Link href="/privacy" className="terms-action">
                   View Privacy Policy
-                </a>
+                </Link>
               </div>
             </section>
 
@@ -908,12 +916,12 @@ export default function TermsPage() {
                   </p>
                 </div>
 
-                <a
+                <Link
                   href="/account/delete"
                   className="terms-action"
                 >
                   Delete Account
-                </a>
+                </Link>
               </div>
             </section>
 
@@ -1001,13 +1009,20 @@ export default function TermsPage() {
 
                 <p>
                   <strong>Email:</strong>{" "}
-                  <a href="mailto:contactus@ifcbizgrowth.africa">
-                    contactus@ifcbizgrowth.africa
+                  <a href={`mailto:${officialEmail}`}>
+                    {officialEmail}
+                  </a>
+                </p>
+
+                <p>
+                  <strong>Phone:</strong>{" "}
+                  <a href={`tel:${phoneLink}`}>
+                    {officialPhone}
                   </a>
                 </p>
 
                 <a
-                  href="mailto:contactus@ifcbizgrowth.africa"
+                  href={`mailto:${officialEmail}`}
                   className="terms-action"
                 >
                   Contact IFC Bridge Lab
