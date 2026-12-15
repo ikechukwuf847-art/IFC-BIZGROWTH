@@ -1,19 +1,31 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./cookie.css";
 
 const siteUrl = "https://ifcbizgrowth.africa";
+const officialEmail = "contactus@ifcbizgrowth.africa";
+const officialPhone = "+234 708 692 2028";
+const phoneLink = "+234708692028";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy",
+  title: "Cookie Policy | IFC BIZGROWTH",
+
   description:
     "Learn how IFC BIZGROWTH uses cookies and similar technologies for authentication, website functionality, security and user experience.",
+
   alternates: {
     canonical: `${siteUrl}/cookies`,
   },
+
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
   },
+
   openGraph: {
     type: "website",
     locale: "en_NG",
@@ -23,8 +35,9 @@ export const metadata: Metadata = {
       "Understand how IFC BIZGROWTH uses cookies and similar technologies to support authentication, security and website functionality.",
     url: `${siteUrl}/cookies`,
   },
+
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Cookie Policy | IFC BIZGROWTH",
     description:
       "Learn about cookies and similar technologies used by IFC BIZGROWTH.",
@@ -118,8 +131,8 @@ export default function CookiePolicyPage() {
 
             <p>
               This policy should be read alongside our{" "}
-              <a href="/privacy">Privacy Policy</a> and{" "}
-              <a href="/terms">Terms and Conditions</a>.
+              <Link href="/privacy">Privacy Policy</Link> and{" "}
+              <Link href="/terms">Terms and Conditions</Link>.
             </p>
           </section>
 
@@ -425,7 +438,7 @@ export default function CookiePolicyPage() {
               For more information about personal information
               collected, processed, stored or shared through
               IFC BIZGROWTH, please read our{" "}
-              <a href="/privacy">Privacy Policy</a>.
+              <Link href="/privacy">Privacy Policy</Link>.
             </p>
           </section>
 
@@ -468,7 +481,7 @@ export default function CookiePolicyPage() {
               <p>
                 <strong>Website:</strong>{" "}
                 <a
-                  href="https://ifcbizgrowth.africa"
+                  href={siteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -478,10 +491,18 @@ export default function CookiePolicyPage() {
 
               <p>
                 <strong>Email:</strong>{" "}
-                <a href="mailto:contactus@ifcbizgrowth.africa">
-                  contactus@ifcbizgrowth.africa
+                <a href={`mailto:${officialEmail}`}>
+                  {officialEmail}
                 </a>
               </p>
+
+              <p>
+                <strong>Phone:</strong>{" "}
+                <a href={`tel:${phoneLink}`}>
+                  {officialPhone}
+                </a>
+              </p>
+
             </div>
           </section>
 
@@ -496,4 +517,4 @@ export default function CookiePolicyPage() {
       </div>
     </main>
   );
-    }
+  }
