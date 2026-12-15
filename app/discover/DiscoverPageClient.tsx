@@ -1823,7 +1823,7 @@ export default function DiscoverPage({
             </p>
 
             <Link
-              href="/business/register"
+              href="/signup"
               className="cta-button"
             >
               List your business →
