@@ -1,8 +1,41 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import "./../privacy/privacy.css";
 
+const siteUrl = "https://ifcbizgrowth.africa";
+const officialEmail = "contactus@ifcbizgrowth.africa";
+const officialPhone = "+234 708 692 2028";
+const phoneLink = "+234708692028";
 const effectiveDate = "1 December 2026";
+
+export const metadata: Metadata = {
+  title: "Advertising Policy | IFC BIZGROWTH",
+  description:
+    "Read the IFC BIZGROWTH Advertising Policy covering advertiser eligibility, advertising content, campaign management, payments, prohibited advertisements and advertiser responsibilities.",
+  alternates: {
+    canonical: `${siteUrl}/advertising-policy`,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: "Advertising Policy | IFC BIZGROWTH",
+    description:
+      "Understand the rules and requirements governing advertisements and promotional campaigns on IFC BIZGROWTH.",
+    url: `${siteUrl}/advertising-policy`,
+    siteName: "IFC BIZGROWTH",
+    type: "article",
+    locale: "en_NG",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Advertising Policy | IFC BIZGROWTH",
+    description:
+      "The advertising rules and requirements governing campaigns on IFC BIZGROWTH.",
+  },
+};
 
 const sections = [
   { id: "introduction", title: "1. Introduction" },
@@ -57,7 +90,6 @@ export default function AdvertisingPolicyPage() {
   return (
     <main className="privacy-page">
       <div className="privacy-container">
-
         <header className="privacy-header">
           <div className="privacy-breadcrumb">
             <Link href="/">Home</Link>
@@ -85,7 +117,6 @@ export default function AdvertisingPolicyPage() {
         </header>
 
         <div className="privacy-layout">
-
           <aside className="privacy-sidebar">
             <div className="privacy-sidebar-inner">
               <h3>On this page</h3>
@@ -100,19 +131,26 @@ export default function AdvertisingPolicyPage() {
 
               <div className="privacy-sidebar-contact">
                 <h3>Need help?</h3>
+
                 <p>
                   Contact our team if you have questions about advertising
                   services or campaign requirements.
                 </p>
-                <a href="mailto:contactus@ifcbizgrowth.africa">
+
+                <a href={`mailto:${officialEmail}`}>
                   Contact Support
                 </a>
+
+                <p>
+                  <a href={`tel:${phoneLink}`}>
+                    {officialPhone}
+                  </a>
+                </p>
               </div>
             </div>
           </aside>
 
           <article className="privacy-content">
-
             <Section id="introduction" title="1. Introduction">
               <p>
                 This Advertising Policy establishes the rules governing
@@ -515,8 +553,11 @@ export default function AdvertisingPolicyPage() {
 
               <p>
                 Campaign payment, activation, cancellation and refund matters
-                are governed by the platform&apos;s Payments, Refunds and
-                Cancellation Policy and the applicable purchase terms.
+                are governed by the platform&apos;s{" "}
+                <Link href="/payments-refunds-cancellation">
+                  Payments, Refunds and Cancellation Policy
+                </Link>{" "}
+                and the applicable purchase terms.
               </p>
             </Section>
 
@@ -591,6 +632,13 @@ export default function AdvertisingPolicyPage() {
                 Advertisers must not submit materials that infringe another
                 person&apos;s intellectual property rights.
               </p>
+
+              <p>
+                For further information, see our{" "}
+                <Link href="/intellectual-property-policy">
+                  Intellectual Property Policy
+                </Link>.
+              </p>
             </Section>
 
             <Section id="enforcement" title="16. Enforcement">
@@ -626,16 +674,39 @@ export default function AdvertisingPolicyPage() {
             >
               <p>This policy should be read alongside:</p>
 
-              <BulletList
-                items={[
-                  "IFC BIZGROWTH Privacy Policy.",
-                  "IFC BIZGROWTH Terms and Conditions.",
-                  "IFC BIZGROWTH Cookie Policy.",
-                  "IFC BIZGROWTH Acceptable Use Policy.",
-                  "IFC BIZGROWTH Payments, Refunds and Cancellation Policy.",
-                  "IFC BIZGROWTH Intellectual Property Policy.",
-                ]}
-              />
+              <ul>
+                <li>
+                  <Link href="/privacy">IFC BIZGROWTH Privacy Policy</Link>.
+                </li>
+                <li>
+                  <Link href="/terms">
+                    IFC BIZGROWTH Terms and Conditions
+                  </Link>.
+                </li>
+                <li>
+                  <Link href="/cookies">IFC BIZGROWTH Cookie Policy</Link>.
+                </li>
+                <li>
+                  <Link href="/acceptable-use">
+                    IFC BIZGROWTH Acceptable Use Policy
+                  </Link>.
+                </li>
+                <li>
+                  <Link href="/payments-refunds-cancellation">
+                    IFC BIZGROWTH Payments, Refunds and Cancellation Policy
+                  </Link>.
+                </li>
+                <li>
+                  <Link href="/intellectual-property-policy">
+                    IFC BIZGROWTH Intellectual Property Policy
+                  </Link>.
+                </li>
+                <li>
+                  <Link href="/business-listing-policy">
+                    IFC BIZGROWTH Business Listing Policy
+                  </Link>.
+                </li>
+              </ul>
             </Section>
 
             <Section id="policy-changes" title="18. Changes to This Policy">
@@ -658,23 +729,33 @@ export default function AdvertisingPolicyPage() {
 
               <div className="privacy-contact-card">
                 <h3>IFC Bridge Lab</h3>
+
                 <p>
                   <strong>Platform:</strong> IFC BIZGROWTH
                 </p>
+
                 <p>
                   <strong>Website:</strong>{" "}
                   <a
-                    href="https://ifcbizgrowth.africa"
+                    href={siteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    https://ifcbizgrowth.africa
+                    {siteUrl}
                   </a>
                 </p>
+
                 <p>
                   <strong>Email:</strong>{" "}
-                  <a href="mailto:contactus@ifcbizgrowth.africa">
-                    contactus@ifcbizgrowth.africa
+                  <a href={`mailto:${officialEmail}`}>
+                    {officialEmail}
+                  </a>
+                </p>
+
+                <p>
+                  <strong>Phone:</strong>{" "}
+                  <a href={`tel:${phoneLink}`}>
+                    {officialPhone}
                   </a>
                 </p>
               </div>
@@ -682,16 +763,17 @@ export default function AdvertisingPolicyPage() {
 
             <div className="privacy-end">
               <div className="privacy-end-icon">✓</div>
+
               <h3>End of Advertising Policy</h3>
+
               <p>
                 Thank you for helping maintain a trustworthy advertising
                 environment on IFC BIZGROWTH.
               </p>
             </div>
-
           </article>
         </div>
       </div>
     </main>
   );
-  }
+      }
