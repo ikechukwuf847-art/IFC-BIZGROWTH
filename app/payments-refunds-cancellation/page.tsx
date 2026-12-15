@@ -1,8 +1,42 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import "../privacy/privacy.css";
 
+const siteUrl = "https://ifcbizgrowth.africa";
+const officialEmail = "contactus@ifcbizgrowth.africa";
+const officialPhone = "+234 708 692 2028";
+const phoneLink = "+234708692028";
+
 const effectiveDate = "1 December 2026";
+
+export const metadata: Metadata = {
+  title: "Payments, Refunds and Cancellation Policy | IFC BIZGROWTH",
+  description:
+    "Read the IFC BIZGROWTH Payments, Refunds and Cancellation Policy covering paid services, payment processing, refund eligibility, cancellations and transaction disputes.",
+  alternates: {
+    canonical: `${siteUrl}/payments-refunds-cancellation`,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: "Payments, Refunds and Cancellation Policy | IFC BIZGROWTH",
+    description:
+      "Understand payment terms, refund procedures, cancellation conditions and transaction responsibilities on IFC BIZGROWTH.",
+    url: `${siteUrl}/payments-refunds-cancellation`,
+    siteName: "IFC BIZGROWTH",
+    type: "website",
+    locale: "en_NG",
+  },
+  twitter: {
+    card: "summary",
+    title: "Payments, Refunds and Cancellation Policy | IFC BIZGROWTH",
+    description:
+      "Understand payment terms, refund procedures and cancellation conditions on IFC BIZGROWTH.",
+  },
+};
 
 const sections = [
   { id: "introduction", title: "1. Introduction" },
@@ -59,7 +93,6 @@ export default function PaymentsRefundsCancellationPolicyPage() {
   return (
     <main className="privacy-page">
       <div className="privacy-container">
-
         <header className="privacy-header">
           <div className="privacy-breadcrumb">
             <Link href="/">Home</Link>
@@ -88,7 +121,6 @@ export default function PaymentsRefundsCancellationPolicyPage() {
         </header>
 
         <div className="privacy-layout">
-
           <aside className="privacy-sidebar">
             <div className="privacy-sidebar-inner">
               <h3>On this page</h3>
@@ -107,15 +139,21 @@ export default function PaymentsRefundsCancellationPolicyPage() {
                   Contact our team for payment enquiries, refund requests or
                   transaction disputes.
                 </p>
-                <a href="mailto:contactus@ifcbizgrowth.africa">
+
+                <a href={`mailto:${officialEmail}`}>
                   Contact Support
                 </a>
+
+                <p>
+                  <a href={`tel:${phoneLink}`}>
+                    {officialPhone}
+                  </a>
+                </p>
               </div>
             </div>
           </aside>
 
           <article className="privacy-content">
-
             <Section id="introduction" title="1. Introduction">
               <p>
                 This Payments, Refunds and Cancellation Policy explains the
@@ -432,8 +470,15 @@ export default function PaymentsRefundsCancellationPolicyPage() {
               <div className="privacy-info-box">
                 <p>
                   <strong>Email:</strong>{" "}
-                  <a href="mailto:contactus@ifcbizgrowth.africa">
-                    contactus@ifcbizgrowth.africa
+                  <a href={`mailto:${officialEmail}`}>
+                    {officialEmail}
+                  </a>
+                </p>
+
+                <p>
+                  <strong>Phone:</strong>{" "}
+                  <a href={`tel:${phoneLink}`}>
+                    {officialPhone}
                   </a>
                 </p>
               </div>
@@ -698,18 +743,25 @@ export default function PaymentsRefundsCancellationPolicyPage() {
                 <p>
                   <strong>Website:</strong>{" "}
                   <a
-                    href="https://ifcbizgrowth.africa"
+                    href={siteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    https://ifcbizgrowth.africa
+                    ifcbizgrowth.africa
                   </a>
                 </p>
 
                 <p>
                   <strong>Email:</strong>{" "}
-                  <a href="mailto:contactus@ifcbizgrowth.africa">
-                    contactus@ifcbizgrowth.africa
+                  <a href={`mailto:${officialEmail}`}>
+                    {officialEmail}
+                  </a>
+                </p>
+
+                <p>
+                  <strong>Phone:</strong>{" "}
+                  <a href={`tel:${phoneLink}`}>
+                    {officialPhone}
                   </a>
                 </p>
               </div>
@@ -723,10 +775,9 @@ export default function PaymentsRefundsCancellationPolicyPage() {
                 maintaining clear and transparent payment processes.
               </p>
             </div>
-
           </article>
         </div>
       </div>
     </main>
   );
-             }
+  }
