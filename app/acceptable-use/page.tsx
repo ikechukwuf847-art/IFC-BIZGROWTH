@@ -1,15 +1,25 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import "../privacy/privacy.css";
 
 const siteUrl = "https://ifcbizgrowth.africa";
+const officialEmail = "contactus@ifcbizgrowth.africa";
+const officialPhone = "+234 708 692 2028";
+const phoneLink = "+234708692028";
+
+const effectiveDate = "1 December 2026";
 
 export const metadata: Metadata = {
   title: "Acceptable Use Policy | IFC BIZGROWTH",
   description:
-    "Read the IFC BIZGROWTH Acceptable Use Policy covering account integrity, business listings, advertising, payments, platform security and prohibited activities.",
+    "Read the IFC BIZGROWTH Acceptable Use Policy covering account integrity, business listings, advertising, payments, platform security, privacy and prohibited activities.",
   alternates: {
     canonical: `${siteUrl}/acceptable-use`,
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
   openGraph: {
     title: "Acceptable Use Policy | IFC BIZGROWTH",
@@ -18,6 +28,7 @@ export const metadata: Metadata = {
     url: `${siteUrl}/acceptable-use`,
     siteName: "IFC BIZGROWTH",
     type: "website",
+    locale: "en_NG",
   },
   twitter: {
     card: "summary",
@@ -56,7 +67,7 @@ function Section({
 }: {
   id: string;
   title: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <section className="privacy-section" id={id}>
@@ -116,10 +127,10 @@ export default function AcceptableUsePolicyPage() {
               <strong>Operated by:</strong> IFC Bridge Lab
             </span>
             <span>
-              <strong>Effective Date:</strong> 1 December 2026
+              <strong>Effective Date:</strong> {effectiveDate}
             </span>
             <span>
-              <strong>Last Updated:</strong> 1 December 2026
+              <strong>Last Updated:</strong> {effectiveDate}
             </span>
           </div>
         </header>
@@ -139,13 +150,21 @@ export default function AcceptableUsePolicyPage() {
 
               <div className="privacy-sidebar-contact">
                 <h4>Questions about this policy?</h4>
+
                 <p>
                   Contact our team if you need clarification or want to report
                   suspected misuse of the platform.
                 </p>
-                <a href="mailto:contactus@ifcbizgrowth.africa">
+
+                <a href={`mailto:${officialEmail}`}>
                   Contact Support
                 </a>
+
+                <p>
+                  <a href={`tel:${phoneLink}`}>
+                    {officialPhone}
+                  </a>
+                </p>
               </div>
             </div>
           </aside>
@@ -634,12 +653,21 @@ export default function AcceptableUsePolicyPage() {
 
               <p>Users may also contact:</p>
 
-              <p>
-                <strong>Email:</strong>{" "}
-                <a href="mailto:contactus@ifcbizgrowth.africa">
-                  contactus@ifcbizgrowth.africa
-                </a>
-              </p>
+              <div className="privacy-info-box">
+                <p>
+                  <strong>Email:</strong>{" "}
+                  <a href={`mailto:${officialEmail}`}>
+                    {officialEmail}
+                  </a>
+                </p>
+
+                <p>
+                  <strong>Phone:</strong>{" "}
+                  <a href={`tel:${phoneLink}`}>
+                    {officialPhone}
+                  </a>
+                </p>
+              </div>
 
               <p>
                 Reports should include relevant details and supporting
@@ -655,16 +683,49 @@ export default function AcceptableUsePolicyPage() {
                 This policy should be read together with:
               </p>
 
-              <BulletList
-                items={[
-                  "IFC BIZGROWTH Privacy Policy.",
-                  "IFC BIZGROWTH Terms and Conditions.",
-                  "IFC BIZGROWTH Cookie Policy.",
-                  "IFC BIZGROWTH Advertising Policy.",
-                  "IFC BIZGROWTH Business Listing and Verification Policy.",
-                  "IFC BIZGROWTH Payments, Refunds and Cancellation Policy.",
-                ]}
-              />
+              <ul>
+                <li>
+                  <Link href="/privacy">
+                    IFC BIZGROWTH Privacy Policy
+                  </Link>
+                </li>
+
+                <li>
+                  <Link href="/terms">
+                    IFC BIZGROWTH Terms and Conditions
+                  </Link>
+                </li>
+
+                <li>
+                  <Link href="/cookies">
+                    IFC BIZGROWTH Cookie Policy
+                  </Link>
+                </li>
+
+                <li>
+                  <Link href="/advertising-policy">
+                    IFC BIZGROWTH Advertising Policy
+                  </Link>
+                </li>
+
+                <li>
+                  <Link href="/business-listing-policy">
+                    IFC BIZGROWTH Business Listing and Verification Policy
+                  </Link>
+                </li>
+
+                <li>
+                  <Link href="/payments-refunds-cancellation">
+                    IFC BIZGROWTH Payments, Refunds and Cancellation Policy
+                  </Link>
+                </li>
+
+                <li>
+                  <Link href="/account-deletion-policy">
+                    IFC BIZGROWTH Account Deletion Policy
+                  </Link>
+                </li>
+              </ul>
 
               <p>
                 Where a specific policy provides additional requirements for
@@ -698,17 +759,27 @@ export default function AcceptableUsePolicyPage() {
 
               <div className="privacy-contact-card">
                 <h3>IFC Bridge Lab</h3>
+
                 <p>
                   <strong>Platform:</strong> IFC BIZGROWTH
                 </p>
+
                 <p>
                   <strong>Website:</strong>{" "}
-                  <a href={siteUrl}>https://ifcbizgrowth.africa</a>
+                  <a href={siteUrl}>ifcbizgrowth.africa</a>
                 </p>
+
                 <p>
                   <strong>Email:</strong>{" "}
-                  <a href="mailto:contactus@ifcbizgrowth.africa">
-                    contactus@ifcbizgrowth.africa
+                  <a href={`mailto:${officialEmail}`}>
+                    {officialEmail}
+                  </a>
+                </p>
+
+                <p>
+                  <strong>Phone:</strong>{" "}
+                  <a href={`tel:${phoneLink}`}>
+                    {officialPhone}
                   </a>
                 </p>
               </div>
@@ -724,7 +795,8 @@ export default function AcceptableUsePolicyPage() {
             </div>
 
             <div className="privacy-deletion-box">
-              <h3>Explore our other policies</h3>
+              <h3>Explore Our Other Policies</h3>
+
               <p>
                 Learn more about how IFC BIZGROWTH operates and how your
                 information is handled.
@@ -734,6 +806,12 @@ export default function AcceptableUsePolicyPage() {
                 <Link href="/privacy">Privacy Policy</Link>
                 <Link href="/cookies">Cookie Policy</Link>
                 <Link href="/terms">Terms and Conditions</Link>
+                <Link href="/account-deletion-policy">
+                  Account Deletion Policy
+                </Link>
+                <Link href="/payments-refunds-cancellation">
+                  Payments and Refunds
+                </Link>
               </div>
             </div>
           </article>
@@ -741,4 +819,4 @@ export default function AcceptableUsePolicyPage() {
       </div>
     </main>
   );
-  }
+    }
