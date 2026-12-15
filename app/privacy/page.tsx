@@ -1,13 +1,29 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./privacy.css";
 
 const siteUrl = "https://ifcbizgrowth.africa";
+
+const CONTACT_EMAIL = "contactus@ifcbizgrowth.africa";
+const CONTACT_PHONE = "+234 708 692 2028";
+const PHONE_LINK = "+2347086922028";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | IFC BIZGROWTH",
 
   description:
     "Read the IFC BIZGROWTH Privacy Policy to understand how IFC Bridge Lab collects, uses, stores, protects and shares personal information across its website, mobile application and related services.",
+
+  keywords: [
+    "IFC BIZGROWTH Privacy Policy",
+    "IFC Bridge Lab",
+    "Data Protection",
+    "Privacy Policy Nigeria",
+    "Nigeria Data Protection Act 2023",
+    "Personal Information Protection",
+    "Business Platform Privacy",
+    "Data Privacy Africa",
+  ],
 
   alternates: {
     canonical: `${siteUrl}/privacy`,
@@ -29,13 +45,22 @@ export const metadata: Metadata = {
     title: "Privacy Policy | IFC BIZGROWTH",
     description:
       "Learn how IFC BIZGROWTH collects, processes, stores and protects personal information across its digital services.",
+    images: [
+      {
+        url: "/ifc-biz-growth.png",
+        width: 1200,
+        height: 630,
+        alt: "IFC BIZGROWTH Privacy Policy",
+      },
+    ],
   },
 
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Privacy Policy | IFC BIZGROWTH",
     description:
       "Understand how IFC BIZGROWTH handles personal information and protects user privacy.",
+    images: ["/ifc-biz-growth.png"],
   },
 };
 
@@ -67,15 +92,16 @@ export default function PrivacyPage() {
         {/* HEADER */}
 
         <header className="privacy-header">
+
           <div className="privacy-breadcrumb">
-            <a href="/">Home</a>
+            <Link href="/">Home</Link>
             <span>/</span>
             <span>Privacy Policy</span>
           </div>
 
           <div className="privacy-label">
             <span className="privacy-label-dot" />
-            LEGAL & PRIVACY
+            LEGAL &amp; PRIVACY
           </div>
 
           <h1>Privacy Policy</h1>
@@ -89,6 +115,7 @@ export default function PrivacyPage() {
           </p>
 
           <div className="privacy-meta">
+
             <div>
               <span>Effective Date</span>
               <strong>1 December 2026</strong>
@@ -98,6 +125,7 @@ export default function PrivacyPage() {
               <span>Last Updated</span>
               <strong>1 December 2026</strong>
             </div>
+
           </div>
         </header>
 
@@ -108,30 +136,47 @@ export default function PrivacyPage() {
           {/* TABLE OF CONTENTS */}
 
           <aside className="privacy-sidebar">
+
             <div className="privacy-sidebar-inner">
+
               <h2>On This Page</h2>
 
               <nav aria-label="Privacy policy sections">
+
                 {sections.map(([id, title], index) => (
                   <a key={id} href={`#${id}`}>
-                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <span>
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                     {title}
                   </a>
                 ))}
+
               </nav>
 
               <div className="privacy-sidebar-contact">
+
                 <strong>Have a privacy question?</strong>
+
                 <p>
                   Contact our team for privacy-related
                   questions, requests or concerns.
                 </p>
 
-                <a href="mailto:contactus@ifcbizgrowth.africa">
+                <a href={`mailto:${CONTACT_EMAIL}`}>
                   Contact Us
                 </a>
+
+                <p>
+                  <a href={`tel:${PHONE_LINK}`}>
+                    {CONTACT_PHONE}
+                  </a>
+                </p>
+
               </div>
+
             </div>
+
           </aside>
 
           {/* POLICY CONTENT */}
@@ -139,6 +184,7 @@ export default function PrivacyPage() {
           <article className="privacy-content">
 
             <section id="introduction">
+
               <h2>1. Introduction</h2>
 
               <p>
@@ -181,12 +227,15 @@ export default function PrivacyPage() {
                 to understand our information-handling
                 practices.
               </p>
+
             </section>
 
             <section id="who-we-are">
+
               <h2>2. Who We Are</h2>
 
               <div className="privacy-info-box">
+
                 <p>
                   <strong>Operating Organization:</strong>{" "}
                   IFC Bridge Lab
@@ -205,10 +254,18 @@ export default function PrivacyPage() {
 
                 <p>
                   <strong>Privacy Contact:</strong>{" "}
-                  <a href="mailto:contactus@ifcbizgrowth.africa">
-                    contactus@ifcbizgrowth.africa
+                  <a href={`mailto:${CONTACT_EMAIL}`}>
+                    {CONTACT_EMAIL}
                   </a>
                 </p>
+
+                <p>
+                  <strong>Telephone:</strong>{" "}
+                  <a href={`tel:${PHONE_LINK}`}>
+                    {CONTACT_PHONE}
+                  </a>
+                </p>
+
               </div>
 
               <p>
@@ -224,9 +281,11 @@ export default function PrivacyPage() {
                 us using the privacy contact details
                 provided above.
               </p>
+
             </section>
 
             <section id="information-we-collect">
+
               <h2>3. Information We Collect</h2>
 
               <p>
@@ -393,9 +452,7 @@ export default function PrivacyPage() {
                 account processes.
               </p>
 
-              <p>
-                This may include:
-              </p>
+              <p>This may include:</p>
 
               <ul>
                 <li>Authentication and session information.</li>
@@ -426,9 +483,11 @@ export default function PrivacyPage() {
                 depends on the website, application,
                 infrastructure and services involved.
               </p>
+
             </section>
 
             <section id="how-we-use-information">
+
               <h2>4. How We Use Information</h2>
 
               <p>
@@ -459,9 +518,11 @@ export default function PrivacyPage() {
                 with the original collection purposes
                 without an appropriate lawful basis.
               </p>
+
             </section>
 
             <section id="legal-bases">
+
               <h2>5. Legal Bases for Processing</h2>
 
               <p>
@@ -473,6 +534,7 @@ export default function PrivacyPage() {
               <p>These may include:</p>
 
               <ul>
+
                 <li>
                   <strong>Consent:</strong> Where an individual
                   has freely agreed to a specific processing
@@ -504,15 +566,18 @@ export default function PrivacyPage() {
                   processing is permitted under applicable
                   data protection legislation.
                 </li>
+
               </ul>
 
               <p>
                 The lawful basis depends on the particular
                 information and processing activity.
               </p>
+
             </section>
 
             <section id="public-information">
+
               <h2>6. Public Business Information</h2>
 
               <p>
@@ -561,9 +626,11 @@ export default function PrivacyPage() {
                 subsequent use of information that users
                 choose to publish publicly.
               </p>
+
             </section>
 
             <section id="sharing-information">
+
               <h2>7. How We Share Information</h2>
 
               <p>
@@ -644,9 +711,11 @@ export default function PrivacyPage() {
                 applicable legal requirements and
                 appropriate safeguards.
               </p>
+
             </section>
 
             <section id="security">
+
               <h2>8. Data Storage and Security</h2>
 
               <p>
@@ -684,9 +753,11 @@ export default function PrivacyPage() {
                 promptly report suspected unauthorized
                 access.
               </p>
+
             </section>
 
             <section id="retention">
+
               <h2>9. Data Retention</h2>
 
               <p>
@@ -724,9 +795,11 @@ export default function PrivacyPage() {
                 of processing and applicable legal
                 requirements.
               </p>
+
             </section>
 
             <section id="account-deletion">
+
               <h2>10. Account and Personal Data Deletion</h2>
 
               <p>
@@ -743,7 +816,9 @@ export default function PrivacyPage() {
               </p>
 
               <div className="privacy-deletion-box">
+
                 <div>
+
                   <span>ACCOUNT DELETION</span>
 
                   <strong>Request account deletion</strong>
@@ -752,14 +827,16 @@ export default function PrivacyPage() {
                     Visit our dedicated account deletion
                     page to submit a deletion request.
                   </p>
+
                 </div>
 
-                <a
-                  href={`${siteUrl}/account/delete`}
+                <Link
+                  href="/account/delete"
                   className="privacy-action"
                 >
                   Delete Account
-                </a>
+                </Link>
+
               </div>
 
               <p>
@@ -767,8 +844,8 @@ export default function PrivacyPage() {
               </p>
 
               <p>
-                <a href="mailto:contactus@ifcbizgrowth.africa">
-                  contactus@ifcbizgrowth.africa
+                <a href={`mailto:${CONTACT_EMAIL}`}>
+                  {CONTACT_EMAIL}
                 </a>
               </p>
 
@@ -798,9 +875,19 @@ export default function PrivacyPage() {
                 it should be deleted or appropriately
                 anonymized.
               </p>
+
+              <p>
+                Read our{" "}
+                <Link href="/account-deletion-policy">
+                  Account Deletion Policy
+                </Link>{" "}
+                for additional information.
+              </p>
+
             </section>
 
             <section id="user-rights">
+
               <h2>11. User Rights</h2>
 
               <p>
@@ -830,8 +917,8 @@ export default function PrivacyPage() {
               </p>
 
               <p>
-                <a href="mailto:contactus@ifcbizgrowth.africa">
-                  contactus@ifcbizgrowth.africa
+                <a href={`mailto:${CONTACT_EMAIL}`}>
+                  {CONTACT_EMAIL}
                 </a>
               </p>
 
@@ -845,9 +932,11 @@ export default function PrivacyPage() {
                 We will handle requests in accordance
                 with applicable legal requirements.
               </p>
+
             </section>
 
             <section id="cookies">
+
               <h2>12. Cookies and Similar Technologies</h2>
 
               <p>
@@ -891,11 +980,15 @@ export default function PrivacyPage() {
               <p>
                 For further information, please read
                 our{" "}
-                <a href="/cookies">Cookie Policy</a>.
+                <Link href="/cookies">
+                  Cookie Policy
+                </Link>.
               </p>
+
             </section>
 
             <section id="international-processing">
+
               <h2>13. International Data Processing</h2>
 
               <p>
@@ -919,9 +1012,11 @@ export default function PrivacyPage() {
                 data protection laws to ensure that
                 appropriate safeguards are in place.
               </p>
+
             </section>
 
             <section id="childrens-privacy">
+
               <h2>14. Children's Privacy</h2>
 
               <p>
@@ -953,9 +1048,11 @@ export default function PrivacyPage() {
                 we will take appropriate steps
                 to address the matter.
               </p>
+
             </section>
 
             <section id="third-party-services">
+
               <h2>15. Third-Party Websites and Services</h2>
 
               <p>
@@ -982,9 +1079,11 @@ export default function PrivacyPage() {
                 of third-party services before providing
                 them with personal information.
               </p>
+
             </section>
 
             <section id="policy-changes">
+
               <h2>16. Changes to This Privacy Policy</h2>
 
               <p>
@@ -1011,9 +1110,11 @@ export default function PrivacyPage() {
                 Users are encouraged to review this
                 policy periodically.
               </p>
+
             </section>
 
             <section id="contact">
+
               <h2>17. Contact Us</h2>
 
               <p>
@@ -1024,6 +1125,7 @@ export default function PrivacyPage() {
               </p>
 
               <div className="privacy-contact-card">
+
                 <span>PRIVACY CONTACT</span>
 
                 <h3>IFC Bridge Lab</h3>
@@ -1041,24 +1143,36 @@ export default function PrivacyPage() {
 
                 <p>
                   <strong>Email:</strong>{" "}
-                  <a href="mailto:contactus@ifcbizgrowth.africa">
-                    contactus@ifcbizgrowth.africa
+                  <a href={`mailto:${CONTACT_EMAIL}`}>
+                    {CONTACT_EMAIL}
+                  </a>
+                </p>
+
+                <p>
+                  <strong>Phone:</strong>{" "}
+                  <a href={`tel:${PHONE_LINK}`}>
+                    {CONTACT_PHONE}
                   </a>
                 </p>
 
                 <a
-                  href="mailto:contactus@ifcbizgrowth.africa"
+                  href={`mailto:${CONTACT_EMAIL}`}
                   className="privacy-action"
                 >
                   Contact Privacy Support
                 </a>
+
               </div>
+
             </section>
 
             {/* POLICY FOOTER */}
 
             <div className="privacy-end">
-              <div className="privacy-end-icon">✓</div>
+
+              <div className="privacy-end-icon">
+                ✓
+              </div>
 
               <h2>Thank You for Trusting IFC BIZGROWTH</h2>
 
@@ -1072,11 +1186,14 @@ export default function PrivacyPage() {
               <span>
                 IFC BIZGROWTH · Operated by IFC Bridge Lab
               </span>
+
             </div>
 
           </article>
+
         </div>
+
       </div>
     </main>
   );
-      }
+  }
