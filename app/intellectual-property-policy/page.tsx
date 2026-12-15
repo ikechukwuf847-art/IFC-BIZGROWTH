@@ -1,8 +1,41 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import "../privacy/privacy.css";
 
+const siteUrl = "https://ifcbizgrowth.africa";
+const officialEmail = "contactus@ifcbizgrowth.africa";
+const officialPhone = "+234 708 692 2028";
+const phoneLink = "+234708692028";
 const effectiveDate = "1 December 2026";
+
+export const metadata: Metadata = {
+  title: "Intellectual Property Policy | IFC BIZGROWTH",
+  description:
+    "Read the IFC BIZGROWTH Intellectual Property Policy covering platform materials, user-submitted content, copyright complaints, trademarks and content removal.",
+  alternates: {
+    canonical: `${siteUrl}/intellectual-property-policy`,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: "Intellectual Property Policy | IFC BIZGROWTH",
+    description:
+      "Understand how intellectual property rights are respected and managed across IFC BIZGROWTH.",
+    url: `${siteUrl}/intellectual-property-policy`,
+    siteName: "IFC BIZGROWTH",
+    type: "article",
+    locale: "en_NG",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Intellectual Property Policy | IFC BIZGROWTH",
+    description:
+      "Understand how intellectual property rights are respected and managed across IFC BIZGROWTH.",
+  },
+};
 
 const sections = [
   { id: "introduction", title: "1. Introduction" },
@@ -55,7 +88,6 @@ export default function IntellectualPropertyPolicyPage() {
   return (
     <main className="privacy-page">
       <div className="privacy-container">
-
         <header className="privacy-header">
           <div className="privacy-breadcrumb">
             <Link href="/">Home</Link>
@@ -83,7 +115,6 @@ export default function IntellectualPropertyPolicyPage() {
         </header>
 
         <div className="privacy-layout">
-
           <aside className="privacy-sidebar">
             <div className="privacy-sidebar-inner">
               <h3>On this page</h3>
@@ -102,15 +133,13 @@ export default function IntellectualPropertyPolicyPage() {
                   Contact our team for copyright complaints, trademark
                   concerns or intellectual property enquiries.
                 </p>
-                <a href="mailto:contactus@ifcbizgrowth.africa">
-                  Contact Support
-                </a>
+                <a href={`mailto:${officialEmail}`}>Contact Support</a>
+                <a href={`tel:${phoneLink}`}>{officialPhone}</a>
               </div>
             </div>
           </aside>
 
           <article className="privacy-content">
-
             <Section id="introduction" title="1. Introduction">
               <p>
                 This Intellectual Property Policy explains how intellectual
@@ -310,9 +339,7 @@ export default function IntellectualPropertyPolicyPage() {
                 </li>
               </ol>
 
-              <p>
-                Users are responsible for the content they submit.
-              </p>
+              <p>Users are responsible for the content they submit.</p>
             </Section>
 
             <Section
@@ -347,10 +374,7 @@ export default function IntellectualPropertyPolicyPage() {
               </p>
             </Section>
 
-            <Section
-              id="copyright"
-              title="8. Copyright Infringement"
-            >
+            <Section id="copyright" title="8. Copyright Infringement">
               <p>
                 IFC BIZGROWTH respects the rights of copyright owners.
               </p>
@@ -421,15 +445,11 @@ export default function IntellectualPropertyPolicyPage() {
               <div className="privacy-info-box">
                 <p>
                   <strong>Send complaints to:</strong>{" "}
-                  <a href="mailto:contactus@ifcbizgrowth.africa">
-                    contactus@ifcbizgrowth.africa
-                  </a>
+                  <a href={`mailto:${officialEmail}`}>{officialEmail}</a>
                 </p>
               </div>
 
-              <p>
-                We may request additional information where necessary.
-              </p>
+              <p>We may request additional information where necessary.</p>
 
               <p>
                 Submitting a complaint does not automatically guarantee
@@ -538,10 +558,8 @@ export default function IntellectualPropertyPolicyPage() {
                 BIZGROWTH Privacy Policy and Account Deletion Policy.
               </p>
 
-              <p>
-                Where a user requests deletion of submitted content, the
-                request will be handled subject to:
-              </p>
+              <p>Where a user requests deletion of submitted content, the
+                request will be handled subject to:</p>
 
               <BulletList
                 items={[
@@ -560,10 +578,7 @@ export default function IntellectualPropertyPolicyPage() {
               </p>
             </Section>
 
-            <Section
-              id="misuse"
-              title="15. Misuse of Intellectual Property"
-            >
+            <Section id="misuse" title="15. Misuse of Intellectual Property">
               <p>
                 Users must not falsely claim ownership of another person&apos;s
                 work or submit dishonest intellectual property complaints.
@@ -576,10 +591,7 @@ export default function IntellectualPropertyPolicyPage() {
               </p>
             </Section>
 
-            <Section
-              id="changes"
-              title="16. Changes to This Policy"
-            >
+            <Section id="changes" title="16. Changes to This Policy">
               <p>
                 IFC Bridge Lab may update this policy when platform features,
                 intellectual property practices or applicable laws change.
@@ -591,10 +603,7 @@ export default function IntellectualPropertyPolicyPage() {
               </p>
             </Section>
 
-            <Section
-              id="contact"
-              title="17. Contact Information"
-            >
+            <Section id="contact" title="17. Contact Information">
               <p>
                 For intellectual property enquiries, copyright complaints or
                 trademark concerns, contact:
@@ -609,20 +618,17 @@ export default function IntellectualPropertyPolicyPage() {
 
                 <p>
                   <strong>Website:</strong>{" "}
-                  <a
-                    href="https://ifcbizgrowth.africa"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    https://ifcbizgrowth.africa
-                  </a>
+                  <Link href={siteUrl}>ifcbizgrowth.africa</Link>
                 </p>
 
                 <p>
                   <strong>Email:</strong>{" "}
-                  <a href="mailto:contactus@ifcbizgrowth.africa">
-                    contactus@ifcbizgrowth.africa
-                  </a>
+                  <a href={`mailto:${officialEmail}`}>{officialEmail}</a>
+                </p>
+
+                <p>
+                  <strong>Phone:</strong>{" "}
+                  <a href={`tel:${phoneLink}`}>{officialPhone}</a>
                 </p>
               </div>
             </Section>
@@ -635,10 +641,9 @@ export default function IntellectualPropertyPolicyPage() {
                 trustworthy business platform.
               </p>
             </div>
-
           </article>
         </div>
       </div>
     </main>
   );
-}
+  }
