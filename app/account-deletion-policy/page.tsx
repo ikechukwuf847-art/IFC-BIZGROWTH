@@ -1,6 +1,58 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import "../privacy/privacy.css";
+
+const siteUrl = "https://ifcbizgrowth.africa";
+const officialEmail = "contactus@ifcbizgrowth.africa";
+const officialPhone = "+234 708 692 2028";
+const phoneLink = "+234708692028";
+
+const effectiveDate = "1 December 2026";
+
+export const metadata: Metadata = {
+  title: "Account Deletion Policy | IFC BIZGROWTH",
+  description:
+    "Learn how to request deletion of your IFC BIZGROWTH account, how account ownership is verified, what information may be deleted and what records may need to be retained.",
+  alternates: {
+    canonical: `${siteUrl}/account-deletion-policy`,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: "Account Deletion Policy | IFC BIZGROWTH",
+    description:
+      "Understand the IFC BIZGROWTH account deletion process, verification requirements, data removal and information retention.",
+    url: `${siteUrl}/account-deletion-policy`,
+    siteName: "IFC BIZGROWTH",
+    type: "website",
+    locale: "en_NG",
+  },
+  twitter: {
+    card: "summary",
+    title: "Account Deletion Policy | IFC BIZGROWTH",
+    description:
+      "Understand how to request account deletion and manage your information on IFC BIZGROWTH.",
+  },
+};
+
+const sections = [
+  { id: "introduction", title: "Introduction" },
+  { id: "request-deletion", title: "How to Request Account Deletion" },
+  { id: "verification", title: "Verification of Account Ownership" },
+  { id: "information-deleted", title: "Information That May Be Deleted" },
+  { id: "information-retained", title: "Information We May Need to Retain" },
+  { id: "business-listings", title: "Business Listings and Shared Business Information" },
+  { id: "advertising-payments", title: "Advertising, Payments and Financial Records" },
+  { id: "processing", title: "Processing of Deletion Requests" },
+  { id: "backups", title: "Backups and Third-Party Services" },
+  { id: "irreversibility", title: "Irreversibility of Account Deletion" },
+  { id: "privacy-rights", title: "Deletion Requests and Privacy Rights" },
+  { id: "contact", title: "Contact Information" },
+  { id: "changes", title: "Changes to This Policy" },
+];
 
 function Section({
   id,
@@ -30,22 +82,6 @@ function BulletList({ items }: { items: string[] }) {
 }
 
 export default function AccountDeletionPolicyPage() {
-  const sections = [
-    { id: "introduction", title: "Introduction" },
-    { id: "request-deletion", title: "How to Request Account Deletion" },
-    { id: "verification", title: "Verification of Account Ownership" },
-    { id: "information-deleted", title: "Information That May Be Deleted" },
-    { id: "information-retained", title: "Information We May Need to Retain" },
-    { id: "business-listings", title: "Business Listings and Shared Business Information" },
-    { id: "advertising-payments", title: "Advertising, Payments and Financial Records" },
-    { id: "processing", title: "Processing of Deletion Requests" },
-    { id: "backups", title: "Backups and Third-Party Services" },
-    { id: "irreversibility", title: "Irreversibility of Account Deletion" },
-    { id: "privacy-rights", title: "Deletion Requests and Privacy Rights" },
-    { id: "contact", title: "Contact Information" },
-    { id: "changes", title: "Changes to This Policy" },
-  ];
-
   return (
     <main className="privacy-page">
       <div className="privacy-container">
@@ -69,8 +105,9 @@ export default function AccountDeletionPolicyPage() {
           </p>
 
           <div className="privacy-meta">
-            <span>Effective Date: 1 December 2026</span>
-            <span>Last Updated: 1 December 2026</span>
+            <span>Effective Date: {effectiveDate}</span>
+            <span>Last Updated: {effectiveDate}</span>
+            <span>Operated by: IFC Bridge Lab</span>
           </div>
         </header>
 
@@ -79,7 +116,7 @@ export default function AccountDeletionPolicyPage() {
             <div className="privacy-sidebar-inner">
               <h3>On this page</h3>
 
-              <nav>
+              <nav aria-label="Account deletion policy sections">
                 {sections.map((section) => (
                   <a key={section.id} href={`#${section.id}`}>
                     {section.title}
@@ -89,13 +126,21 @@ export default function AccountDeletionPolicyPage() {
 
               <div className="privacy-sidebar-contact">
                 <h4>Need help?</h4>
+
                 <p>
                   Contact our team if you experience difficulties requesting
                   account deletion.
                 </p>
-                <a href="mailto:contactus@ifcbizgrowth.africa">
+
+                <a href={`mailto:${officialEmail}`}>
                   Contact Support
                 </a>
+
+                <p>
+                  <a href={`tel:${phoneLink}`}>
+                    {officialPhone}
+                  </a>
+                </p>
               </div>
             </div>
           </aside>
@@ -108,9 +153,7 @@ export default function AccountDeletionPolicyPage() {
                 information from IFC BIZGROWTH.
               </p>
 
-              <p>
-                IFC BIZGROWTH is operated by IFC Bridge Lab.
-              </p>
+              <p>IFC BIZGROWTH is operated by IFC Bridge Lab.</p>
 
               <p>
                 We respect users&apos; rights to control their personal
@@ -126,18 +169,22 @@ export default function AccountDeletionPolicyPage() {
               <div className="privacy-info-box">
                 <p>
                   <strong>Website:</strong>{" "}
-                  <a
-                    href="https://ifcbizgrowth.africa"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    https://ifcbizgrowth.africa
+                  <a href={siteUrl}>
+                    ifcbizgrowth.africa
                   </a>
                 </p>
+
                 <p>
                   <strong>Contact Email:</strong>{" "}
-                  <a href="mailto:contactus@ifcbizgrowth.africa">
-                    contactus@ifcbizgrowth.africa
+                  <a href={`mailto:${officialEmail}`}>
+                    {officialEmail}
+                  </a>
+                </p>
+
+                <p>
+                  <strong>Phone:</strong>{" "}
+                  <a href={`tel:${phoneLink}`}>
+                    {officialPhone}
                   </a>
                 </p>
               </div>
@@ -155,8 +202,9 @@ export default function AccountDeletionPolicyPage() {
               <h3>A. Through the Mobile Application</h3>
 
               <p>
-                Users should be able to initiate account deletion from within
-                the IFC BIZGROWTH application.
+                Users may initiate account deletion from within the IFC
+                BIZGROWTH application, where the account deletion feature is
+                available.
               </p>
 
               <p>The intended location is:</p>
@@ -186,10 +234,12 @@ export default function AccountDeletionPolicyPage() {
 
               <div className="privacy-deletion-box">
                 <h3>Request Account Deletion</h3>
+
                 <p>
                   Visit our account deletion page to submit a request or get
                   assistance with the deletion process.
                 </p>
+
                 <Link href="/account/delete" className="privacy-action">
                   Go to Account Deletion Page
                 </Link>
@@ -502,26 +552,30 @@ export default function AccountDeletionPolicyPage() {
               </p>
 
               <div className="privacy-contact-card">
-                <p>
-                  <strong>Operator:</strong> IFC Bridge Lab
-                </p>
+                <h3>IFC Bridge Lab</h3>
+
                 <p>
                   <strong>Platform:</strong> IFC BIZGROWTH
                 </p>
+
                 <p>
                   <strong>Website:</strong>{" "}
-                  <a
-                    href="https://ifcbizgrowth.africa"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <a href={siteUrl}>
                     ifcbizgrowth.africa
                   </a>
                 </p>
+
                 <p>
                   <strong>Email:</strong>{" "}
-                  <a href="mailto:contactus@ifcbizgrowth.africa">
-                    contactus@ifcbizgrowth.africa
+                  <a href={`mailto:${officialEmail}`}>
+                    {officialEmail}
+                  </a>
+                </p>
+
+                <p>
+                  <strong>Phone:</strong>{" "}
+                  <a href={`tel:${phoneLink}`}>
+                    {officialPhone}
                   </a>
                 </p>
               </div>
