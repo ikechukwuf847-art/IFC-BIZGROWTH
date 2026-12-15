@@ -2,6 +2,10 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import "../privacy/privacy.css";
 
+const CONTACT_EMAIL = "contactus@ifcbizgrowth.africa";
+const CONTACT_PHONE = "+234 708 692 2028";
+const CONTACT_PHONE_LINK = "+2347086922028";
+
 function Section({
   title,
   children,
@@ -77,12 +81,20 @@ export default function AboutPage() {
 
               <div className="privacy-sidebar-contact">
                 <h4>Get in Touch</h4>
+
                 <p>
                   Have a question or want to learn more about IFC BIZGROWTH?
                 </p>
-                <a href="mailto:contactus@ifcbizgrowth.africa">
-                  Contact Us
+
+                <a href={`mailto:${CONTACT_EMAIL}`}>
+                  Email Us
                 </a>
+
+                <p>
+                  <a href={`tel:${CONTACT_PHONE_LINK}`}>
+                    {CONTACT_PHONE}
+                  </a>
+                </p>
               </div>
             </div>
           </aside>
@@ -299,6 +311,7 @@ export default function AboutPage() {
                   Discover businesses. Explore opportunities. Grow beyond
                   boundaries.
                 </h3>
+
                 <p>
                   Be part of a more connected African business ecosystem.
                 </p>
@@ -307,6 +320,7 @@ export default function AboutPage() {
 
             <div className="privacy-contact-card">
               <h3>IFC BIZGROWTH</h3>
+
               <p>Operated under IFC Bridge Lab.</p>
 
               <p>
@@ -322,15 +336,24 @@ export default function AboutPage() {
 
               <p>
                 <strong>Email:</strong>{" "}
-                <a href="mailto:contactus@ifcbizgrowth.africa">
-                  contactus@ifcbizgrowth.africa
+                <a href={`mailto:${CONTACT_EMAIL}`}>
+                  {CONTACT_EMAIL}
+                </a>
+              </p>
+
+              <p>
+                <strong>Phone:</strong>{" "}
+                <a href={`tel:${CONTACT_PHONE_LINK}`}>
+                  {CONTACT_PHONE}
                 </a>
               </p>
             </div>
 
             <div className="privacy-end">
               <div className="privacy-end-icon">✓</div>
+
               <h3>Building a More Connected Africa</h3>
+
               <p>
                 Discover businesses. Explore opportunities. Grow beyond
                 boundaries.
@@ -341,4 +364,4 @@ export default function AboutPage() {
       </div>
     </main>
   );
-                 }
+}
