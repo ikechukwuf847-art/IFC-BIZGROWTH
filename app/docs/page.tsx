@@ -7,34 +7,59 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Documentation | IFC BIZGROWTH",
   description:
-    "Official documentation and guides published by IFC BIZGROWTH.",
+    "Official IFC BIZGROWTH guides, instructions and information for businesses and customers.",
 };
+
+const sections = [
+  {
+    id: "getting-started",
+    title: "Getting Started",
+    description: "Learn the basics of using IFC BIZGROWTH.",
+  },
+  {
+    id: "for-businesses",
+    title: "For Businesses",
+    description: "Manage your business and explore platform features.",
+  },
+  {
+    id: "for-customers",
+    title: "For Customers",
+    description: "Discover businesses and connect with them.",
+  },
+  {
+    id: "payments-and-services",
+    title: "Payments and Services",
+    description: "Understand payments and available services.",
+  },
+  {
+    id: "account-and-support",
+    title: "Account and Support",
+    description: "Find account information and support guidance.",
+  },
+];
 
 export default async function DocsPage() {
   const supabase = await createSupabaseServerClient();
 
   const { data: docs, error } = await supabase
     .from("doc")
-    .select(
-      `
-        id,
-        title,
-        slug,
-        excerpt,
-        category,
-        cover_image_url,
-        published_at,
-        created_at,
-        updated_at
-      `
-    )
+    .select(`
+      id,
+      title,
+      slug,
+      excerpt,
+      category,
+      section,
+      cover_image_url,
+      cover_image_alt,
+      published_at,
+      sort_order
+    `)
     .eq("is_published", true)
+    .order("sort_order", { ascending: true })
     .order("published_at", {
       ascending: false,
       nullsFirst: false,
-    })
-    .order("created_at", {
-      ascending: false,
     });
 
   if (error) {
@@ -43,7 +68,7 @@ export default async function DocsPage() {
 
   return (
     <main className="docs-page">
-      {/* HERO */}
+
       <section className="docs-hero">
         <div className="docs-container">
           <div className="docs-hero-content">
@@ -57,17 +82,16 @@ export default async function DocsPage() {
             </h1>
 
             <p>
-              Explore official documentation published by IFC BIZGROWTH.
-              Learn how the platform works, understand its services and find
-              useful information about using IFC BIZGROWTH.
+              Explore official guides and instructions to help
+              you understand and use IFC BIZGROWTH.
             </p>
           </div>
         </div>
       </section>
 
-      {/* DOCUMENTATION */}
       <section className="docs-section">
         <div className="docs-container">
+
           <div className="docs-section-heading">
             <div>
               <span className="docs-small-label">
@@ -78,89 +102,130 @@ export default async function DocsPage() {
             </div>
 
             <p>
-              Official guides and information published by the IFC BIZGROWTH
-              team.
+              Find guides and helpful information organised
+              into five sections.
             </p>
           </div>
 
           {error ? (
             <div className="docs-state docs-error">
               <div className="docs-state-icon">!</div>
-
               <h3>Documentation is temporarily unavailable</h3>
-
-              <p>
-                Please try again later.
-              </p>
+              <p>Please try again later.</p>
             </div>
           ) : !docs || docs.length === 0 ? (
             <div className="docs-state">
               <div className="docs-state-icon">◫</div>
-
               <h3>No documentation published yet</h3>
-
               <p>
-                The IFC BIZGROWTH team has not published any documentation
-                here yet.
+                Documentation will appear here when it is published.
               </p>
             </div>
           ) : (
-            <div className="docs-grid">
-              {docs.map((doc) => (
-                <article className="doc-card" key={doc.id}>
-                  {doc.cover_image_url ? (
-                    <div className="doc-card-image">
-                      <img
-                        src={doc.cover_image_url}
-                        alt=""
-                      />
+            <div className="docs-groups">
+
+              {sections.map((section) => {
+                const sectionDocs = docs.filter(
+                  (doc) => doc.section === section.id
+                );
+
+                if (sectionDocs.length === 0) {
+                  return null;
+                }
+
+                return (
+                  <section
+                    className="docs-group"
+                    key={section.id}
+                  >
+                    <div className="docs-group-heading">
+                      <div>
+                        <span className="docs-small-label">
+                          DOCUMENTATION SECTION
+                        </span>
+
+                        <h2>{section.title}</h2>
+
+                        <p>{section.description}</p>
+                      </div>
+
+                      <span className="docs-group-count">
+                        {sectionDocs.length}{" "}
+                        {sectionDocs.length === 1
+                          ? "article"
+                          : "articles"}
+                      </span>
                     </div>
-                  ) : (
-                    <div className="doc-card-placeholder">
-                      <span>IFC</span>
-                      <strong>BIZGROWTH</strong>
+
+                    <div className="docs-grid">
+                      {sectionDocs.map((doc) => (
+                        <article
+                          className="doc-card"
+                          key={doc.id}
+                        >
+                          {doc.cover_image_url ? (
+                            <div className="doc-card-image">
+                              <img
+                                src={doc.cover_image_url}
+                                alt={
+                                  doc.cover_image_alt ||
+                                  doc.title
+                                }
+                                loading="lazy"
+                              />
+                            </div>
+                          ) : (
+                            <div className="doc-card-placeholder">
+                              <span>IFC</span>
+                              <strong>BIZGROWTH</strong>
+                            </div>
+                          )}
+
+                          <div className="doc-card-body">
+                            <div className="doc-card-meta">
+                              <span>{section.title}</span>
+
+                              {doc.published_at && (
+                                <time
+                                  dateTime={doc.published_at}
+                                >
+                                  {new Date(
+                                    doc.published_at
+                                  ).toLocaleDateString("en-NG", {
+                                    year: "numeric",
+                                    month: "short",
+                                    day: "numeric",
+                                  })}
+                                </time>
+                              )}
+                            </div>
+
+                            <h3>{doc.title}</h3>
+
+                            {doc.excerpt && (
+                              <p>{doc.excerpt}</p>
+                            )}
+
+                            <Link
+                              href={`/docs/${doc.slug}`}
+                              className="doc-read-link"
+                            >
+                              Read documentation
+                              <span>→</span>
+                            </Link>
+                          </div>
+                        </article>
+                      ))}
                     </div>
-                  )}
+                  </section>
+                );
+              })}
 
-                  <div className="doc-card-body">
-                    <div className="doc-card-meta">
-                      <span>{doc.category}</span>
-
-                      {doc.published_at && (
-                        <time dateTime={doc.published_at}>
-                          {new Date(
-                            doc.published_at
-                          ).toLocaleDateString("en-NG", {
-                            year: "numeric",
-                            month: "short",
-                            day: "numeric",
-                          })}
-                        </time>
-                      )}
-                    </div>
-
-                    <h3>{doc.title}</h3>
-
-                    {doc.excerpt && (
-                      <p>{doc.excerpt}</p>
-                    )}
-
-                    <Link
-                      href={`/docs/${doc.slug}`}
-                      className="doc-read-link"
-                    >
-                      Read documentation
-                      <span>→</span>
-                    </Link>
-                  </div>
-                </article>
-              ))}
             </div>
           )}
         </div>
       </section>
 
-      {/* INFORMATION */}
       <section className="docs-info">
         <div className="docs-container">
           <div className="docs-info-card">
@@ -174,9 +239,9 @@ export default async function DocsPage() {
               </h2>
 
               <p>
-                Documentation available on this page is published through the
-                IFC BIZGROWTH documentation system. Information may be updated
-                as the platform develops.
+                Information published here provides guidance
+                on using IFC BIZGROWTH and its services.
+                Documentation may be updated as the platform develops.
               </p>
             </div>
 
@@ -186,6 +251,7 @@ export default async function DocsPage() {
           </div>
         </div>
       </section>
+
     </main>
   );
-    }
+}
