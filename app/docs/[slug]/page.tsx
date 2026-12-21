@@ -11,20 +11,21 @@ type PageProps = {
   }>;
 };
 
-function renderInline(text: string, keyPrefix: string) {
+function renderInline(
+  text: string,
+  keyPrefix: string
+): React.ReactNode[] {
   const regex =
     /!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)|\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|\*\*(.*?)\*\*|`([^`]+)`/g;
 
   const elements: React.ReactNode[] = [];
   let lastIndex = 0;
-  let match;
+  let match: RegExpExecArray | null;
   let index = 0;
 
   while ((match = regex.exec(text)) !== null) {
     if (match.index > lastIndex) {
-      elements.push(
-        text.slice(lastIndex, match.index)
-      );
+      elements.push(text.slice(lastIndex, match.index));
     }
 
     if (match[1] !== undefined) {
@@ -106,9 +107,12 @@ function MarkdownContent({
 
     blocks.push(
       <ListTag key={`list-${blocks.length}`}>
-        {list.map((item, index) => (
+        {list.map((item: string, index: number) => (
           <li key={index}>
-            {renderInline(item, `list-${blocks.length}-${index}`)}
+            {renderInline(
+              item,
+              `list-${blocks.length}-${index}`
+            )}
           </li>
         ))}
       </ListTag>
@@ -118,7 +122,7 @@ function MarkdownContent({
     listType = null;
   }
 
-  lines.forEach((rawLine) => {
+  lines.forEach((rawLine: string) => {
     const line = rawLine.trim();
 
     if (!line) {
@@ -177,7 +181,9 @@ function MarkdownContent({
       return;
     }
 
-    const image = line.match(/^!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)$/);
+    const image = line.match(
+      /^!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)$/
+    );
 
     if (image) {
       flushParagraph();
@@ -190,7 +196,9 @@ function MarkdownContent({
             alt={image[1]}
             loading="lazy"
           />
-          {image[1] && <figcaption>{image[1]}</figcaption>}
+          {image[1] && (
+            <figcaption>{image[1]}</figcaption>
+          )}
         </figure>
       );
 
@@ -334,9 +342,11 @@ export default async function DocumentationDetailPage({
                 {(doc.content || "")
                   .split(/\n{2,}/)
                   .filter(Boolean)
-                  .map((paragraph, index) => (
-                    <p key={index}>{paragraph}</p>
-                  ))}
+                  .map(
+                    (paragraph: string, index: number) => (
+                      <p key={index}>{paragraph}</p>
+                    )
+                  )}
               </div>
             )}
           </article>
@@ -357,4 +367,4 @@ export default async function DocumentationDetailPage({
 
     </main>
   );
-}ll
+}
