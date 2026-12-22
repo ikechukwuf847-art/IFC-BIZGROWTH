@@ -6,6 +6,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import CategoryDirectoryClient from "./CategoryDirectoryClient";
 
 const SITE_URL = "https://ifcbizgrowth.africa";
+const PAGE_SIZE = 24;
 
 type Category = {
   id: string;
@@ -15,13 +16,44 @@ type Category = {
   is_active: boolean;
 };
 
-/*
- * Fetch public category information.
- *
- * React cache prevents duplicate category queries
- * between generateMetadata and the page component
- * within the same request.
- */
+type Subcategory = {
+  id: string;
+  category_id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  is_active: boolean;
+  sort_order: number;
+};
+
+type Business = {
+  business_id: string;
+  business_name: string;
+  business_slug: string;
+  description: string | null;
+  logo_url: string | null;
+  website_url: string | null;
+  email: string | null;
+  phone: string | null;
+  country_code: string | null;
+  city: string | null;
+  state_region: string | null;
+  address: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  category_id: string | null;
+  category_name: string | null;
+  category_slug: string | null;
+  subcategory_id: string | null;
+  subcategory_name: string | null;
+  subcategory_slug: string | null;
+  average_rating: number | null;
+  review_count: number | null;
+  is_featured: boolean;
+  verification_status: string | null;
+  distance_km: number | null;
+};
+
 const getCategory = cache(
   async (slug: string): Promise<Category | null> => {
     const supabase = await createSupabaseServerClient();
@@ -43,16 +75,12 @@ const getCategory = cache(
   }
 );
 
-/*
- * Dynamic SEO metadata for individual categories.
- */
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-
   const category = await getCategory(slug);
 
   if (!category) {
@@ -72,12 +100,10 @@ export async function generateMetadata({
     category.description?.trim() ||
     `Discover businesses, products and services in the ${category.name} category across Africa. Explore relevant businesses on IFC BIZGROWTH.`;
 
-  const title =
-    `${category.name} Businesses Across Africa`;
+  const title = `${category.name} Businesses Across Africa`;
 
   return {
     title,
-
     description,
 
     alternates: {
@@ -103,7 +129,6 @@ export async function generateMetadata({
     robots: {
       index: true,
       follow: true,
-
       googleBot: {
         index: true,
         follow: true,
@@ -117,10 +142,15 @@ export async function generateMetadata({
 
 export default async function CategoryPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ subcategory?: string | string[] }>;
 }) {
-  const { slug } = await params;
+  const [{ slug }, query] = await Promise.all([
+    params,
+    searchParams,
+  ]);
 
   const category = await getCategory(slug);
 
@@ -135,22 +165,108 @@ export default async function CategoryPage({
     category.description?.trim() ||
     `Discover businesses, products and services in the ${category.name} category across Africa.`;
 
+  const supabase = await createSupabaseServerClient();
+
+  const selectedSubcategorySlug = Array.isArray(query.subcategory)
+    ? query.subcategory[0]
+    : query.subcategory ?? null;
+
   /*
-   * Category structured data.
+   * Fetch subcategories on the server.
    */
+  const { data: subcategoryData, error: subcategoryError } =
+    await supabase
+      .from("business_subcategories")
+      .select(
+        "id,category_id,name,slug,description,is_active,sort_order"
+      )
+      .eq("category_id", category.id)
+      .eq("is_active", true)
+      .order("sort_order", { ascending: true })
+      .order("name", { ascending: true });
+
+  const subcategories: Subcategory[] =
+    (subcategoryData ?? []) as Subcategory[];
+
+  const selectedSubcategory = selectedSubcategorySlug
+    ? subcategories.find(
+        (item) => item.slug === selectedSubcategorySlug
+      ) ?? null
+    : null;
+
+  const invalidSubcategory =
+    Boolean(selectedSubcategorySlug) &&
+    !selectedSubcategory;
+
+  let initialBusinesses: Business[] = [];
+  let initialHasMore = false;
+  let initialError: string | null = null;
+
+  if (subcategoryError) {
+    console.error(
+      "Category subcategory loading error:",
+      subcategoryError
+    );
+
+    initialError = "Unable to load category information.";
+  } else if (invalidSubcategory) {
+    initialError = null;
+  } else {
+    /*
+     * Fetch the first business page on the server.
+     * The existing RPC and its parameters are preserved.
+     */
+    const { data, error: businessError } =
+      await supabase.rpc(
+        "get_public_business_directory",
+        {
+          p_search: null,
+          p_country_code: null,
+          p_city: null,
+          p_category_id: category.id,
+          p_subcategory_id: selectedSubcategory?.id ?? null,
+          p_latitude: null,
+          p_longitude: null,
+          p_radius_km: null,
+          p_featured_only: false,
+          p_limit: PAGE_SIZE + 1,
+          p_offset: 0,
+        }
+      );
+
+    if (businessError) {
+      console.error(
+        "Category business loading error:",
+        businessError
+      );
+
+      initialError =
+        "Unable to load businesses in this category.";
+    } else {
+      const rows = (data ?? []) as Business[];
+
+      initialHasMore = rows.length > PAGE_SIZE;
+
+      const visibleRows = rows.slice(0, PAGE_SIZE);
+
+      initialBusinesses = Array.from(
+        new Map(
+          visibleRows.map((business) => [
+            business.business_id,
+            business,
+          ])
+        ).values()
+      );
+    }
+  }
+
   const structuredData = {
     "@context": "https://schema.org",
-
     "@type": "CollectionPage",
-
     "@id": `${canonicalUrl}#webpage`,
-
     url: canonicalUrl,
-
     name: `${category.name} Businesses Across Africa`,
-
     description,
-
     inLanguage: "en-NG",
 
     isPartOf: {
@@ -167,7 +283,6 @@ export default async function CategoryPage({
 
     breadcrumb: {
       "@type": "BreadcrumbList",
-
       itemListElement: [
         {
           "@type": "ListItem",
@@ -217,8 +332,14 @@ export default async function CategoryPage({
           </main>
         }
       >
-        <CategoryDirectoryClient initialCategory={category} />
+        <CategoryDirectoryClient
+          initialCategory={category}
+          initialSubcategories={subcategories}
+          initialBusinesses={initialBusinesses}
+          initialHasMore={initialHasMore}
+          initialError={initialError}
+        />
       </Suspense>
     </>
   );
-      }
+}
