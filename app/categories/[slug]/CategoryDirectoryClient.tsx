@@ -1,12 +1,21 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import {
+  FormEvent,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import "./category.css";
 
-const SUPABASE_URL = "https://iluczxsqdpohzgbknldh.supabase.co";
+const SUPABASE_URL =
+  "https://iluczxsqdpohzgbknldh.supabase.co";
+
 const PAGE_SIZE = 24;
 
 type Category = {
@@ -66,7 +75,10 @@ function isDirectUrl(value: string | null | undefined) {
   }
 }
 
-function getStorageUrl(bucket: string, path: string | null) {
+function getStorageUrl(
+  bucket: string,
+  path: string | null
+) {
   if (!path) return null;
 
   if (isDirectUrl(path)) {
@@ -121,6 +133,10 @@ function getLocation(business: Business) {
   return parts.join(", ") || "Location not available";
 }
 
+/* -------------------------------------------------------------------------- */
+/* BUSINESS LOGO                                                              */
+/* -------------------------------------------------------------------------- */
+
 function BusinessLogo({
   business,
   size = 72,
@@ -163,7 +179,15 @@ function BusinessLogo({
   );
 }
 
-function BusinessCard({ business }: { business: Business }) {
+/* -------------------------------------------------------------------------- */
+/* BUSINESS CARD                                                              */
+/* -------------------------------------------------------------------------- */
+
+function BusinessCard({
+  business,
+}: {
+  business: Business;
+}) {
   return (
     <Link
       href={`/businesses/${business.business_slug}`}
@@ -185,6 +209,7 @@ function BusinessCard({ business }: { business: Business }) {
               >
                 <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z" />
               </svg>
+
               Featured
             </span>
           )}
@@ -201,6 +226,7 @@ function BusinessCard({ business }: { business: Business }) {
               >
                 <path d="m5 12 4 4L19 6" />
               </svg>
+
               Verified
             </span>
           )}
@@ -255,6 +281,7 @@ function BusinessCard({ business }: { business: Business }) {
 
         <span className="view-business">
           View business
+
           <svg
             viewBox="0 0 24 24"
             width="17"
@@ -271,6 +298,10 @@ function BusinessCard({ business }: { business: Business }) {
     </Link>
   );
 }
+
+/* -------------------------------------------------------------------------- */
+/* BUSINESS SKELETON                                                          */
+/* -------------------------------------------------------------------------- */
 
 function BusinessSkeleton() {
   return (
@@ -295,10 +326,22 @@ function BusinessSkeleton() {
   );
 }
 
+/* -------------------------------------------------------------------------- */
+/* CATEGORY DIRECTORY                                                         */
+/* -------------------------------------------------------------------------- */
+
 export default function CategoryDirectoryClient({
   initialCategory,
+  initialSubcategories,
+  initialBusinesses,
+  initialHasMore,
+  initialError,
 }: {
   initialCategory: Category;
+  initialSubcategories: Subcategory[];
+  initialBusinesses: Business[];
+  initialHasMore: boolean;
+  initialError: string | null;
 }) {
   const searchParams = useSearchParams();
 
@@ -307,89 +350,56 @@ export default function CategoryDirectoryClient({
   const supabase = useMemo(() => createClient(), []);
 
   /*
-   * The category is provided by the server component.
-   * This avoids fetching it again in the browser.
+   * Prevent the initial server-rendered business results
+   * from being fetched again immediately in the browser.
+   */
+  const initialRequestSkipped = useRef(false);
+
+  /*
+   * Category and subcategories are supplied by the server.
    */
   const [category] = useState<Category>(initialCategory);
 
-  const [subcategories, setSubcategories] = useState<
-    Subcategory[]
-  >([]);
+  const [subcategories] = useState<Subcategory[]>(
+    initialSubcategories
+  );
 
-  const [subcategoriesLoaded, setSubcategoriesLoaded] =
-    useState(false);
+  const [subcategoriesLoaded] = useState(true);
 
-  const [businesses, setBusinesses] = useState<Business[]>([]);
+  /*
+   * Initial businesses are supplied by the server.
+   */
+  const [businesses, setBusinesses] = useState<Business[]>(
+    initialBusinesses
+  );
 
-  const [loadingSubcategories, setLoadingSubcategories] =
-    useState(true);
+  const [loadingSubcategories] = useState(false);
 
   const [loadingBusinesses, setLoadingBusinesses] =
-    useState(true);
+    useState(false);
 
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(
+    initialError
+  );
 
   const [search, setSearch] = useState("");
 
   const [page, setPage] = useState(0);
 
-  const [hasMore, setHasMore] = useState(false);
+  const [hasMore, setHasMore] = useState(initialHasMore);
 
-  /*
-   * Load subcategories.
-   */
-  useEffect(() => {
-    let cancelled = false;
+  /* ------------------------------------------------------------------------ */
+  /* RESET PAGINATION WHEN SUBCATEGORY CHANGES                                */
+  /* ------------------------------------------------------------------------ */
 
-    async function loadSubcategories() {
-      setLoadingSubcategories(true);
-      setSubcategoriesLoaded(false);
-
-      const { data, error: subcategoryError } =
-        await supabase
-          .from("business_subcategories")
-          .select(
-            "id,category_id,name,slug,description,is_active,sort_order"
-          )
-          .eq("category_id", category.id)
-          .eq("is_active", true)
-          .order("sort_order", {
-            ascending: true,
-          })
-          .order("name", {
-            ascending: true,
-          });
-
-      if (cancelled) return;
-
-      if (subcategoryError) {
-        console.error(subcategoryError);
-        setSubcategories([]);
-      } else {
-        setSubcategories(data ?? []);
-      }
-
-      setLoadingSubcategories(false);
-      setSubcategoriesLoaded(true);
-    }
-
-    loadSubcategories();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [category.id, supabase]);
-
-  /*
-   * Reset pagination when the selected subcategory changes.
-   */
   useEffect(() => {
     setPage(0);
   }, [selectedSubcategory]);
 
-  /*
-   * Validate the selected subcategory.
-   */
+  /* ------------------------------------------------------------------------ */
+  /* VALIDATE SELECTED SUBCATEGORY                                            */
+  /* ------------------------------------------------------------------------ */
+
   const selectedSubcategoryRecord = useMemo(() => {
     if (!selectedSubcategory) return null;
 
@@ -406,12 +416,24 @@ export default function CategoryDirectoryClient({
     Boolean(selectedSubcategory) &&
     !selectedSubcategoryRecord;
 
-  /*
-   * Load businesses using server-side RPC filtering
-   * and pagination.
-   */
+  const selectedSubcategoryName =
+    selectedSubcategoryRecord?.name ?? null;
+
+  /* ------------------------------------------------------------------------ */
+  /* LOAD BUSINESSES                                                          */
+  /* ------------------------------------------------------------------------ */
+
   useEffect(() => {
     if (!subcategoriesLoaded) return;
+
+    /*
+     * The first page is already present in the server HTML.
+     * Skip the first browser-side request.
+     */
+    if (!initialRequestSkipped.current) {
+      initialRequestSkipped.current = true;
+      return;
+    }
 
     let cancelled = false;
 
@@ -420,8 +442,8 @@ export default function CategoryDirectoryClient({
       setError(null);
 
       /*
-       * Do not interpret an invalid subcategory as
-       * "all businesses in this category".
+       * An invalid subcategory must not fall back to
+       * displaying all category businesses.
        */
       if (invalidSubcategory) {
         setBusinesses([]);
@@ -446,8 +468,6 @@ export default function CategoryDirectoryClient({
             p_longitude: null,
             p_radius_km: null,
             p_featured_only: false,
-
-            // Fetch one extra result to detect another page.
             p_limit: PAGE_SIZE + 1,
             p_offset: offset,
           }
@@ -460,6 +480,7 @@ export default function CategoryDirectoryClient({
 
         setBusinesses([]);
         setHasMore(false);
+
         setError(
           "Unable to load businesses in this category."
         );
@@ -475,8 +496,7 @@ export default function CategoryDirectoryClient({
       const visibleRows = rows.slice(0, PAGE_SIZE);
 
       /*
-       * Remove duplicate businesses if the RPC returns
-       * repeated business records.
+       * Remove duplicate businesses.
        */
       const uniqueBusinesses = Array.from(
         new Map(
@@ -507,10 +527,13 @@ export default function CategoryDirectoryClient({
     supabase,
   ]);
 
-  const selectedSubcategoryName =
-    selectedSubcategoryRecord?.name ?? null;
+  /* ------------------------------------------------------------------------ */
+  /* SEARCH                                                                   */
+  /* ------------------------------------------------------------------------ */
 
-  function handleSearch(event: FormEvent<HTMLFormElement>) {
+  function handleSearch(
+    event: FormEvent<HTMLFormElement>
+  ) {
     event.preventDefault();
     setPage(0);
   }
@@ -519,6 +542,10 @@ export default function CategoryDirectoryClient({
     setSearch(value);
     setPage(0);
   }
+
+  /* ------------------------------------------------------------------------ */
+  /* PAGINATION                                                               */
+  /* ------------------------------------------------------------------------ */
 
   function goToPreviousPage() {
     setPage((current) => Math.max(0, current - 1));
@@ -529,6 +556,10 @@ export default function CategoryDirectoryClient({
       setPage((current) => current + 1);
     }
   }
+
+  /* ------------------------------------------------------------------------ */
+  /* RENDER                                                                   */
+  /* ------------------------------------------------------------------------ */
 
   return (
     <main className="category-page">
@@ -623,6 +654,7 @@ export default function CategoryDirectoryClient({
                   height="18"
                   rx="3"
                 />
+
                 <path d="M8 8h8" />
                 <path d="M8 12h8" />
                 <path d="M8 16h5" />
@@ -723,7 +755,9 @@ export default function CategoryDirectoryClient({
                       <strong>{subcategory.name}</strong>
 
                       {subcategory.description ? (
-                        <span>{subcategory.description}</span>
+                        <span>
+                          {subcategory.description}
+                        </span>
                       ) : (
                         <span>Explore businesses</span>
                       )}
@@ -823,9 +857,11 @@ export default function CategoryDirectoryClient({
             </div>
           ) : loadingBusinesses ? (
             <div className="business-grid">
-              {Array.from({ length: 6 }).map((_, index) => (
-                <BusinessSkeleton key={index} />
-              ))}
+              {Array.from({ length: 6 }).map(
+                (_, index) => (
+                  <BusinessSkeleton key={index} />
+                )
+              )}
             </div>
           ) : error ? (
             <div className="empty-state">
@@ -914,20 +950,22 @@ export default function CategoryDirectoryClient({
                     type="button"
                     className="clear-search"
                     onClick={goToPreviousPage}
-                    disabled={page === 0 || loadingBusinesses}
+                    disabled={
+                      page === 0 || loadingBusinesses
+                    }
                   >
                     Previous
                   </button>
 
-                  <span>
-                    Page {page + 1}
-                  </span>
+                  <span>Page {page + 1}</span>
 
                   <button
                     type="button"
                     className="clear-search"
                     onClick={goToNextPage}
-                    disabled={!hasMore || loadingBusinesses}
+                    disabled={
+                      !hasMore || loadingBusinesses
+                    }
                   >
                     Next
                   </button>
@@ -991,6 +1029,10 @@ export default function CategoryDirectoryClient({
     </main>
   );
 }
+
+/* -------------------------------------------------------------------------- */
+/* MOBILE NAVIGATION                                                          */
+/* -------------------------------------------------------------------------- */
 
 function MobileBottomNav() {
   return (
@@ -1066,8 +1108,8 @@ function MobileBottomNav() {
           viewBox="0 0 24 24"
           width="21"
           height="21"
-          fill="none"
           stroke="currentColor"
+          fill="none"
           strokeWidth="2"
         >
           <circle cx="5" cy="12" r="1" />
@@ -1079,4 +1121,4 @@ function MobileBottomNav() {
       </Link>
     </nav>
   );
-  }
+}
