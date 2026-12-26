@@ -1,0 +1,360 @@
+/* =========================================================
+   IFC BIZGROWTH — CREATE BUSINESS
+   File: app/business/create/create.css
+   Scoped to the Create Business page.
+   ========================================================= */
+
+.create-business-page {
+  --create-blue: var(--ifc-blue, #155eef);
+  --create-blue-dark: var(--ifc-blue-dark, #1046bd);
+  --create-navy: var(--ifc-navy, #101828);
+  --create-text: var(--ifc-text, #344054);
+  --create-muted: var(--ifc-muted, #667085);
+  --create-border: var(--ifc-border, #e4e7ec);
+  --create-surface: var(--ifc-white, #ffffff);
+
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(28px, 5vw, 64px) 20px;
+  background:
+    radial-gradient(
+      circle at 12% 8%,
+      rgba(21, 94, 239, 0.08),
+      transparent 30%
+    ),
+    linear-gradient(180deg, #f7faff 0%, #ffffff 72%);
+}
+
+.create-business-card {
+  width: 100%;
+  max-width: 760px;
+  padding: clamp(24px, 4.5vw, 48px);
+  background: var(--create-surface);
+  border: 1px solid rgba(228, 231, 236, 0.9);
+  border-radius: 22px;
+  box-shadow:
+    0 20px 55px rgba(16, 24, 40, 0.07),
+    0 2px 8px rgba(16, 24, 40, 0.025);
+}
+
+.create-business-header {
+  max-width: 590px;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.create-business-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  margin-bottom: 17px;
+  padding: 7px 13px;
+  border: 1px solid rgba(21, 94, 239, 0.12);
+  border-radius: 999px;
+  background: #eff5ff;
+  color: var(--create-blue);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.15px;
+}
+
+.create-business-header h1 {
+  margin: 0;
+  color: var(--create-navy);
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -1.25px;
+}
+
+.create-business-header p {
+  max-width: 540px;
+  margin: 13px auto 0;
+  color: var(--create-muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.create-business-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 22px;
+  padding: 13px 15px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.6;
+}
+
+.create-business-error {
+  border-color: #fecdca;
+  background: #fef3f2;
+  color: #b42318;
+}
+
+.create-business-success {
+  border-color: #abefc6;
+  background: #ecfdf3;
+  color: #067647;
+}
+
+.create-business-form {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+
+.create-business-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.create-business-field label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #344054;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.create-business-field input,
+.create-business-field textarea,
+.create-business-field select {
+  display: block;
+  width: 100%;
+  min-height: 49px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #d0d5dd;
+  border-radius: 10px;
+  outline: none;
+  background-color: #ffffff;
+  color: var(--create-navy);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.create-business-field textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.create-business-field input::placeholder,
+.create-business-field textarea::placeholder {
+  color: #98a2b3;
+  opacity: 1;
+}
+
+.create-business-field input:hover,
+.create-business-field textarea:hover,
+.create-business-field select:hover {
+  border-color: #98a2b3;
+}
+
+.create-business-field input:focus,
+.create-business-field textarea:focus,
+.create-business-field select:focus {
+  border-color: var(--create-blue);
+  box-shadow: 0 0 0 4px rgba(21, 94, 239, 0.11);
+}
+
+.create-business-field input:focus-visible,
+.create-business-field textarea:focus-visible,
+.create-business-field select:focus-visible {
+  outline: none;
+}
+
+.create-business-field input:disabled,
+.create-business-field textarea:disabled,
+.create-business-field select:disabled {
+  cursor: not-allowed;
+  border-color: #e4e7ec;
+  background: #f2f4f7;
+  color: #98a2b3;
+}
+
+.create-business-field select {
+  cursor: pointer;
+  padding-right: 40px;
+}
+
+.create-business-help {
+  display: block;
+  color: var(--create-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.create-business-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.optional-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f2f4f7;
+  color: #667085;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.create-business-submit {
+  display: inline-flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 3px;
+  padding: 14px 20px;
+  border: 1px solid var(--create-blue);
+  border-radius: 10px;
+  background: var(--create-blue);
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 5px 13px rgba(21, 94, 239, 0.16);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.create-business-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--create-blue-dark);
+  background: var(--create-blue-dark);
+  box-shadow: 0 8px 18px rgba(21, 94, 239, 0.2);
+}
+
+.create-business-submit:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 3px 8px rgba(21, 94, 239, 0.15);
+}
+
+.create-business-submit:focus-visible {
+  outline: 3px solid rgba(21,  94, 239, 0.28);
+  outline-offset: 3px;
+}
+
+.create-business-submit:disabled {
+  border-color: #b2c7f7;
+  background: #b2c7f7;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.create-business-footer {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #eaecf0;
+  text-align: center;
+}
+
+.create-business-footer p {
+  max-width: 560px;
+  margin: 0 auto;
+  color: var(--create-muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+/* Tablet and mobile */
+@media (max-width: 640px) {
+  .create-business-page {
+    min-height: 100vh;
+    padding: 20px 14px 32px;
+  }
+
+  .create-business-card {
+    padding: 26px 20px;
+    border-radius: 17px;
+  }
+
+  .create-business-header {
+    margin-bottom: 27px;
+  }
+
+  .create-business-header h1 {
+    font-size: clamp(26px, 7vw, 32px);
+    letter-spacing: -0.8px;
+  }
+
+  .create-business-header p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .create-business-form {
+    gap: 18px;
+  }
+
+  .create-business-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .create-business-field input,
+  .create-business-field textarea,
+  .create-business-field select {
+    font-size: 16px;
+  }
+
+  .create-business-submit {
+    min-height: 50px;
+  }
+}
+
+@media (max-width: 380px) {
+  .create-business-page {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .create-business-card {
+    padding: 23px 16px;
+  }
+
+  .create-business-header h1 {
+    font-size: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .create-business-field input,
+  .create-business-field textarea,
+  .create-business-field select,
+  .create-business-submit {
+    transition: none;
+  }
+
+  .create-business-submit:hover:not(:disabled) {
+    transform: none;
+  }
+}
