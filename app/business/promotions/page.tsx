@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import PromotionsForm from "./promotions-form";
+import "./promotions.css";
 
 export const dynamic = "force-dynamic";
 
