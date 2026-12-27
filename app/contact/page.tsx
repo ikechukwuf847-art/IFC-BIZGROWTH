@@ -384,7 +384,7 @@ export default function ContactPage() {
 
             {/* INSTAGRAM */}
             <a
-              href="https://www.instagram.com/ifcbizgrowth/"
+              href="https://www.instagram.com/ifc.bizgrowth/"
               className="social-placeholder"
               target="_blank"
               rel="noopener noreferrer"
@@ -399,7 +399,7 @@ export default function ContactPage() {
 
               <div>
                 <strong>Instagram</strong>
-                <span>@ifcbizgrowth</span>
+                <span>@ifc.bizgrowth</span>
               </div>
             </a>
 
