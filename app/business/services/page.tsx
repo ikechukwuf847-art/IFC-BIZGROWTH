@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import ServicesForm from "./services-form";
+import "./services.css";
 
 export const dynamic = "force-dynamic";
 
